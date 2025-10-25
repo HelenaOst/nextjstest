@@ -1,0 +1,109 @@
+/* ================================================= */
+/* GENRES LIST COMPONENT STYLES */
+/* ================================================= */
+
+/* Main container */
+.genres-menu {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    z-index: 1010;
+}
+
+/* "Genres" button */
+.genres-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--text-on-header);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.genres-button:hover {
+    background-color: var(--menu-hover-bg);
+}
+
+/* Dropdown menu */
+.genres-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 10px;
+    min-width: 180px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: var(--menu-bg-color);
+    border: 1px solid var(--menu-border-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    padding: 8px 0;
+}
+
+/* Custom scrollbar for dropdown */
+.genres-dropdown::-webkit-scrollbar {
+    width: 8px;
+}
+
+.genres-dropdown::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.genres-dropdown::-webkit-scrollbar-thumb {
+    background: var(--menu-border-color);
+    border-radius: 4px;
+}
+
+.genres-dropdown::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* Genre items */
+.genres-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 16px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.genres-item:hover {
+    background-color: var(--menu-hover-bg);
+    color: var(--accent-color);
+}
+
+/* Active genre */
+.genres-item-active {
+    background-color: var(--accent-color);
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.genres-item-active:hover {
+    background-color: var(--accent-color);
+    opacity: 0.9;
+}
+
+/* Loading and error states */
+.genres-loading,
+.genres-error {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.genres-error {
+    color: #ef4444;
+}

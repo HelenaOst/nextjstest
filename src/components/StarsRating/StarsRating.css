@@ -1,0 +1,64 @@
+/* ================================================= */
+/* STARS RATING COMPONENT STYLES */
+/* ================================================= */
+
+.stars-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ================================================= */
+/* STARS CONTAINER */
+/* ================================================= */
+
+.stars-container {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.star {
+    font-size: 1.3rem;
+    opacity: 0.25;
+    filter: grayscale(100%);
+    transition: all 0.2s ease;
+}
+
+.star.filled {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+/* ================================================= */
+/* RATING DETAILS */
+/* ================================================= */
+
+.rating-details {
+    margin-left: 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-color);
+}
+
+/* ================================================= */
+/* HOVER EFFECTS */
+/* ================================================= */
+
+.stars-rating:hover .star.filled {
+    transform: scale(1.1);
+}
+
+/* ================================================= */
+/* RESPONSIVE DESIGN */
+/* ================================================= */
+
+@media (max-width: 640px) {
+    .star {
+        font-size: 1.1rem;
+    }
+
+    .rating-details {
+        font-size: 0.9rem;
+    }
+}

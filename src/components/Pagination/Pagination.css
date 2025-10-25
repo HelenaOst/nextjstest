@@ -1,0 +1,95 @@
+/* ================================================= */
+/* PAGINATION COMPONENT STYLES */
+/* ================================================= */
+
+/* Main container for pagination */
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 0;
+    margin-top: 20px;
+    color: var(--text-color);
+}
+
+/* Buttons (Previous / Next) */
+.pagination-button {
+    background-color: var(--accent-color);
+    color: var(--menu-bg-color);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--accent-color) 85%, black);
+}
+
+.pagination-button:disabled {
+    background-color: var(--menu-border-color);
+    color: var(--text-color);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Container for input and total pages display */
+.pagination-info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Page number input field */
+.pagination-input {
+    width: 50px;
+    height: 38px;
+    text-align: center;
+    border: 1px solid var(--menu-border-color);
+    border-radius: 8px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 0 5px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.pagination-input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(var(--accent-color-rgb), 0.3);
+}
+
+/* Hide number input arrows (Chrome/Safari) */
+.pagination-input::-webkit-outer-spin-button,
+.pagination-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Total pages text style */
+.pagination-total {
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* ================================================= */
+/* RESPONSIVE STYLES */
+/* ================================================= */
+@media (max-width: 500px) {
+    .pagination-container {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .pagination-button {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+    }
+}

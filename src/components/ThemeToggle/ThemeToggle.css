@@ -1,0 +1,45 @@
+/* THEME TOGGLE BUTTON */
+.theme-toggle {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--menu-hover-bg);
+    border: 1px solid var(--menu-border-color);
+    border-radius: 30px;
+    cursor: pointer;
+    overflow: hidden;
+    padding: 0 5px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* ICONS INSIDE TOGGLE */
+.sunIcon,
+.moonIcon {
+    color: var(--text-color);
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+/* SLIDER KNOB */
+.slider {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 2px;
+    left: 2px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+/* HOVER & FOCUS STATES */
+.theme-toggle:focus-visible,
+.theme-toggle:hover {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-color);
+}

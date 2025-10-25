@@ -1,0 +1,39 @@
+/* ================================================= */
+/* MOVIE CARD COMPONENT STYLES*/
+/* ================================================= */
+
+.movie-card {
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Movie card link */
+.movie-card__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================================================= */
+/* RESPONSIVE DESIGN */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    .movie-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+@media (max-width: 480px) {
+    .movie-card:hover {
+        transform: translateY(-2px);
+    }
+}

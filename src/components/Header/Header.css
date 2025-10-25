@@ -1,0 +1,83 @@
+/* ================================================= */
+/* HEADER COMPONENT STYLES */
+/* ================================================= */
+
+/* Main header container*/
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: var(--header-bg-gradient);
+    box-shadow: var(--header-shadow);
+    transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+    backdrop-filter: blur(10px);
+    min-height: 70px;
+}
+.header > * {
+    display: flex;
+    align-items: center;
+}
+.header.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+.header > * {
+    margin-left: 24px;
+}
+
+.header > *:first-child {
+    margin-left: 0;
+}
+/* Logo*/
+.header-logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--logo-color-start), var(--logo-color-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: transform 0.3s ease, letter-spacing 0.3s ease;
+    margin-left: 0 !important;
+}
+.header-logo:hover {
+    transform: scale(1.05);
+    letter-spacing: 2px;
+}
+/* Controls container (Theme Toggle + User Info) */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 24px;
+}
+/* ================================================= */
+/* RESPONSIVE DESIGN */
+/* ================================================= */
+
+/* Compact layout for tablets and smaller screens */
+@media (max-width: 768px) {
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        padding: 10px 14px;
+    }
+
+    .header-logo {
+        font-size: 1.5rem;
+    }
+
+    .header > * {
+        margin-left: 0;
+    }
+
+    .header-controls {
+        margin-left: 0;
+    }
+}
