@@ -1,4 +1,3 @@
-// src/components/StarsRating/StarsRating.tsx
 
 import type { FC } from "react";
 import "./StarsRating.css";

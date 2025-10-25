@@ -1,6 +1,8 @@
-import type { FC } from "react";
-import { useNavigate } from "react-router";
+'use client'
+
+import type {FC} from "react";
 import "./GenreBadge.css";
+import {useRouter, useSearchParams} from "next/navigation";
 
 // -----------------------------
 // Props Interface
@@ -26,11 +28,12 @@ interface IGenreBadgeProps {
  * - Supports disabled (non-clickable) state
  */
 export const GenreBadge: FC<IGenreBadgeProps> = ({
-                                                              genre,
-                                                              onClick,
-                                                              isClickable = true
-                                                          }) => {
-    const navigate = useNavigate();
+                                                     genre,
+                                                     onClick,
+                                                     isClickable = true
+                                                 }) => {
+    const router = useRouter()
+    const searchParams = useSearchParams()
 
     // -----------------------------
     // Event Handlers
@@ -41,9 +44,18 @@ export const GenreBadge: FC<IGenreBadgeProps> = ({
         if (onClick) {
             onClick(genre.id);
         } else {
-            navigate(`/?genre=${genre.id}&page=1`);
+           const params = new URLSearchParams(searchParams.toString())
+            params.set('genre', genre.id.toString())
+            params.set('page', '1')
+            //скидаємо пошук при виборі жанру
+            params.delete('search')
+
+            // Навігація з оновленими параметрами
+            router.push(`/?${params.toString()}`)
         }
     };
+
+    const isActive = searchParams.get('genre') === genre.id.toString()
 
     // -----------------------------
     // Render
