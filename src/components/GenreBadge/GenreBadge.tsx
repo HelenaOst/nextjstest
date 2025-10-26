@@ -1,6 +1,5 @@
 'use client'
 
-import type {FC} from "react";
 import "./GenreBadge.css";
 import {useRouter, useSearchParams} from "next/navigation";
 
