@@ -1,10 +1,13 @@
+'use client'
+
 import './Header.css';
-import SearchBar from "../SearchBar/SearchBar.tsx";
-import { ThemeToggle } from "../ThemeToggle/ThemeToggle.tsx";
-import UserInfo from "../UserInfo/UserInfo.tsx";
-import { Link, useNavigate } from "react-router";
-import GenresList from "../GenresList/GenresList.tsx";
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
+import {useRouter} from "next/navigation";
+import GenresList from "@/components/GenresList/GenresList";
+import SearchBar from "@/components/SearchBar/SearchBar";
+import {ThemeToggle} from "@/components/ThemeToggle/ThemeToggle";
+import UserInfo from "@/components/UserInfo/UserInfo";
+import Link from "next/link";
 
 
 // -----------------------------
@@ -25,7 +28,7 @@ import { useEffect, useState } from "react";
  * - Components are modular and separated for clarity
  */
 const Header = () => {
-    const navigate = useNavigate();
+    const router = useRouter();
     const [isScrolled, setIsScrolled] = useState(false); // Tracks if user has scrolled
 
     // -----------------------------
@@ -37,7 +40,7 @@ const Header = () => {
      */
     const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault();
-        navigate('/', { replace: true });
+        router.push('/');
     };
 
     // -----------------------------
@@ -63,7 +66,7 @@ const Header = () => {
     return (
         <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
             {/* Logo */}
-            <Link to="/" className="header-logo" onClick={handleLogoClick}>
+            <Link href="/" className="header-logo" onClick={handleLogoClick}>
                 Okten Movies
             </Link>
 
