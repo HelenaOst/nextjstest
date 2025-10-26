@@ -1,5 +1,8 @@
+'use client'
+
 import {useEffect, useState} from "react";
 import './Pagination.css';
+import {useRouter, useSearchParams} from "next/navigation";
 
 /**
  * Props for Pagination
@@ -10,7 +13,6 @@ import './Pagination.css';
 type PaginationProps = {
     currentPage: number;
     totalPages: number;
-    onPageChange: (page: number) => void;
 }
 
 // -----------------------------
@@ -27,7 +29,9 @@ type PaginationProps = {
  * - Input has aria-label="Current Page" for screen readers
  * - Buttons are disabled when at the first or last page
  */
-export const Pagination = ({ totalPages, currentPage, onPageChange }: PaginationProps) => {
+export const Pagination = ({ totalPages, currentPage }: PaginationProps) => {
+    const router = useRouter();
+    const searchParams = useSearchParams();
 
     // Local state to control input
     const [inputValue, setInputValue] = useState(currentPage.toString());
@@ -43,13 +47,30 @@ export const Pagination = ({ totalPages, currentPage, onPageChange }: Pagination
      * - Clamps the page number to the range [1, totalPages]
      * - Calls the onPageChange callback
      */
-    const goToPage = (pageStr: string) => {
-        let page = parseInt(pageStr, 10);
+    const goToPage = (page: number) => {
 
-        if (isNaN(page) || page < 1) page = 1;
+        if (page < 1) page = 1;
         if (page > totalPages) page = totalPages;
 
-        onPageChange(page);
+        // Create new URL params
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('page', page.toString())
+
+        // Navigate with updated params
+        router.push(`/?${params.toString()}`)
+    }
+
+    /**
+     * Handle input submission
+     */
+    const handleInputSubmit = () => {
+        const page = parseInt(inputValue, 10);
+        if(!isNaN(page)) {
+            goToPage(page);
+        }else {
+            // Reset invalid input
+            setInputValue(currentPage.toString());
+        }
     }
 
     return (
@@ -57,8 +78,9 @@ export const Pagination = ({ totalPages, currentPage, onPageChange }: Pagination
             {/* Previous page button */}
             <button
                 className="pagination-button"
-                onClick={() => goToPage((currentPage - 1).toString())}
+                onClick={() => goToPage((currentPage - 1))}
                 disabled={currentPage === 1}
+                aria-label="Previous page"
             >
                 Previous
             </button>
@@ -70,9 +92,9 @@ export const Pagination = ({ totalPages, currentPage, onPageChange }: Pagination
                     type="number"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    onBlur={() => goToPage(inputValue)} // apply on blur
+                    onBlur={handleInputSubmit} // apply on blur
                     onKeyDown={(e) => {
-                        if (e.key === "Enter") goToPage(inputValue) // apply on Enter key
+                        if (e.key === "Enter") handleInputSubmit()
                     }}
                     className="pagination-input"
                     aria-label="Current Page"
@@ -83,8 +105,9 @@ export const Pagination = ({ totalPages, currentPage, onPageChange }: Pagination
             {/* Next page button */}
             <button
                 className="pagination-button"
-                onClick={() => goToPage((currentPage + 1).toString())}
+                onClick={() => goToPage((currentPage + 1))}
                 disabled={currentPage === totalPages}
+                aria-label="Next page"
             >
                 Next
             </button>
