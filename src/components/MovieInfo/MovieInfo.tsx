@@ -1,11 +1,11 @@
-import {type FC, useMemo} from "react";
-import { useNavigate, useParams } from "react-router";
-import { useMovieDetails } from "../../app/hooks/useMovieDetails.ts";
-import { useMovieTrailers } from "../../app/hooks/useMovieTrailers.ts";
+import {useMemo} from "react";
+import {useNavigate, useParams} from "react-router";
+import {useMovieDetails} from "../../app/hooks/useMovieDetails.ts";
+import {useMovieTrailers} from "../../app/hooks/useMovieTrailers.ts";
 import "./MovieInfo.css";
-import { StarsRating } from "../StarsRating/StarsRating.tsx";
-import { GenreBadge } from "../GenreBadge/GenreBadge.tsx";
-import { PosterPreview } from "../PosterPreview/PosterPreview.tsx";
+import {StarsRating} from "../StarsRating/StarsRating.tsx";
+import {GenreBadge} from "../GenreBadge/GenreBadge.tsx";
+import {PosterPreview} from "../PosterPreview/PosterPreview.tsx";
 
 // -----------------------------
 // MovieInfo
@@ -29,7 +29,7 @@ import { PosterPreview } from "../PosterPreview/PosterPreview.tsx";
  * - Trailer section shows loader, error, or iframe
  * - Uses PosterPreview for consistent poster display
  */
-export const MovieInfo: FC = () => {
+export const MovieInfo = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
 

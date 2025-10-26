@@ -1,5 +1,4 @@
 
-import type { FC } from "react";
 import "./StarsRating.css";
 
 // -----------------------------
@@ -32,12 +31,12 @@ interface IStarsRatingProps {
  * @param maxStars - Number of stars to display (default: 5)
  * @param showDetails - Whether to show numeric details (default: true)
  */
-export const StarsRating: FC<IStarsRatingProps> = ({
+export const StarsRating = ({
                                                       rating,
                                                       voteCount,
                                                       maxStars = 5,
                                                       showDetails = true
-                                                  }) => {
+                                                  }: IStarsRatingProps) => {
     // Convert 10-point rating to 5-star scale
     const starRating = (rating / 2);
 

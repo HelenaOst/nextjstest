@@ -1,5 +1,4 @@
-import type { FC } from "react";
-import { getImageUrl } from "../../constants/apiUrls.ts";
+import {getImageUrl} from "../../constants/apiUrls.ts";
 import './PosterPreview.css'
 
 // -----------------------------
@@ -39,14 +38,14 @@ interface IPosterPreviewProps {
  * - onClick: click handler for interactive posters
  * - isClickable: visual feedback for clickable posters
  */
-export const PosterPreview: FC<IPosterPreviewProps> = ({
+export const PosterPreview = ({
                                                           posterPath,
                                                           size = 'w500',
                                                           alt = "Movie poster",
                                                           className = '',
                                                           onClick,
                                                           isClickable = false
-                                                      }) => {
+                                                      }: IPosterPreviewProps) => {
     // -----------------------------
     // Event Handlers
     // -----------------------------

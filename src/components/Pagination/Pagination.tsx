@@ -1,4 +1,4 @@
-import { type FC, useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 import './Pagination.css';
 
 /**
@@ -27,7 +27,7 @@ type PaginationProps = {
  * - Input has aria-label="Current Page" for screen readers
  * - Buttons are disabled when at the first or last page
  */
-export const Pagination: FC<PaginationProps> = ({ totalPages, currentPage, onPageChange }) => {
+export const Pagination = ({ totalPages, currentPage, onPageChange }: PaginationProps) => {
 
     // Local state to control input
     const [inputValue, setInputValue] = useState(currentPage.toString());

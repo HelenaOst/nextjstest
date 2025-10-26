@@ -1,8 +1,7 @@
-import type { IMovie } from "../../models/IMovie.ts";
-import type { FC } from "react";
-import { ENDPOINTS } from "../../constants/apiUrls.ts";
-import { Link } from "react-router";
-import { PosterPreview } from "../PosterPreview/PosterPreview.tsx";
+import type {IMovie} from "../../models/IMovie.ts";
+import {ENDPOINTS} from "../../constants/apiUrls.ts";
+import {Link} from "react-router";
+import {PosterPreview} from "../PosterPreview/PosterPreview.tsx";
 import './MovieListCard.css';
 
 // -----------------------------
@@ -36,7 +35,7 @@ type MovieInfoProps = {
  * - Movie title is used as alt text for accessibility
  * - Supports compact and overlay variants for different layouts
  */
-const MovieListCard: FC<MovieInfoProps> = ({ movie, variant = 'default' }) => {
+const MovieListCard = ({ movie, variant = 'default' }: MovieInfoProps) => {
     return (
         <div className={`movie-card movie-card--${variant}`}>
             {/* Link to movie details page */}

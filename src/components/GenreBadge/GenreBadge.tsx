@@ -27,11 +27,11 @@ interface IGenreBadgeProps {
  * - Can use custom click handler or default navigation
  * - Supports disabled (non-clickable) state
  */
-export const GenreBadge: FC<IGenreBadgeProps> = ({
+export const GenreBadge = ({
                                                      genre,
                                                      onClick,
                                                      isClickable = true
-                                                 }) => {
+                                                 }:IGenreBadgeProps) => {
     const router = useRouter()
     const searchParams = useSearchParams()
 
