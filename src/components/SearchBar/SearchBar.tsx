@@ -1,6 +1,7 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { useState } from "react";
+'use client'
+import {useState} from "react";
 import "./SearchBar.css";
+import {useRouter, useSearchParams} from "next/navigation";
 
 // -----------------------------
 // SearchBar
@@ -15,8 +16,8 @@ import "./SearchBar.css";
  * - Shows hint for remaining characters needed
  */
 const SearchBar = () => {
-    const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
+    const router = useRouter();
+    const searchParams = useSearchParams();
 
     // Local state to control input field
     const [localSearchInput, setLocalSearchInput] = useState('');
@@ -42,7 +43,7 @@ const SearchBar = () => {
         if (trimmedValue.length >= 3) {
             const params = new URLSearchParams();
             params.set('search', trimmedValue);
-            navigate(`/?${params.toString()}`);
+            router.push(`/?${params.toString()}`);
             setLocalSearchInput(''); // reset input after search
         }
     };
@@ -58,9 +59,9 @@ const SearchBar = () => {
         params.delete('page');
 
         if (params.toString()) {
-            navigate(`/?${params.toString()}`);
+            router.push(`/?${params.toString()}`);
         } else {
-            navigate('/');
+            router.push('/');
         }
     };
 

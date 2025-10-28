@@ -1,5 +1,8 @@
-import {getImageUrl} from "../../constants/apiUrls.ts";
+'use client'
+
 import './PosterPreview.css'
+import {getImageUrl} from "@/constants/apiUrls";
+import Image from "next/image";
 
 // -----------------------------
 // Props Interface
@@ -17,6 +20,7 @@ interface IPosterPreviewProps {
     onClick?: () => void;
     /** Whether poster is clickable */
     isClickable?: boolean;
+    priority?: boolean
 }
 
 // -----------------------------
@@ -39,13 +43,26 @@ interface IPosterPreviewProps {
  * - isClickable: visual feedback for clickable posters
  */
 export const PosterPreview = ({
-                                                          posterPath,
-                                                          size = 'w500',
-                                                          alt = "Movie poster",
-                                                          className = '',
-                                                          onClick,
-                                                          isClickable = false
-                                                      }: IPosterPreviewProps) => {
+                                  posterPath,
+                                  size = 'w500',
+                                  alt = "Movie poster",
+                                  className = '',
+                                  onClick,
+                                  isClickable = false,
+                                  priority = false
+                              }: IPosterPreviewProps) => {
+
+    // Size mapping для Next.js Image
+    const sizeMap = {
+        w200: {width: 200, height: 300},
+        w300: {width: 300, height: 450},
+        w400: {width: 400, height: 600},
+        w500: {width: 500, height: 750},
+        original: {width: 1000, height: 1500}
+    }
+
+    const dimensions = sizeMap[size]
+
     // -----------------------------
     // Event Handlers
     // -----------------------------
@@ -69,17 +86,20 @@ export const PosterPreview = ({
     return (
         <div
             className={`poster-preview ${className} ${isClickable ? 'poster-preview--clickable' : ''}`}
-            onClick={handleClick}
-            onKeyPress={handleKeyPress}
+            onClick={isClickable ? handleClick : undefined}
+            onKeyPress={isClickable ? handleKeyPress : undefined}
             tabIndex={isClickable ? 0 : -1}
             role={isClickable ? "button" : "img"}
             aria-label={isClickable ? `${alt} - Click to view details` : alt}
         >
-            <img
+            <Image
                 src={getImageUrl(posterPath, size)}
                 alt={alt}
                 className="poster-preview__image"
-                loading="lazy"
+                width={dimensions.width}
+                height={dimensions.height}
+                sizes={`(max-width: 768px) 50vw, ${dimensions.width}px`}
+                priority={priority}
             />
         </div>
     );

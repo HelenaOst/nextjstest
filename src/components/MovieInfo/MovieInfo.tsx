@@ -1,11 +1,12 @@
-import {useMemo} from "react";
-import {useNavigate, useParams} from "react-router";
-import {useMovieDetails} from "../../app/hooks/useMovieDetails.ts";
-import {useMovieTrailers} from "../../app/hooks/useMovieTrailers.ts";
+'use client'
+
 import "./MovieInfo.css";
-import {StarsRating} from "../StarsRating/StarsRating.tsx";
-import {GenreBadge} from "../GenreBadge/GenreBadge.tsx";
-import {PosterPreview} from "../PosterPreview/PosterPreview.tsx";
+import {PosterPreview} from "@/components/PosterPreview/PosterPreview";
+import {StarsRating} from "@/components/StarsRating/StarsRating";
+import {GenreBadge} from "@/components/GenreBadge/GenreBadge";
+import {useRouter} from "next/navigation";
+import {IMovieDetails} from "@/models/IMovieDetails";
+import {ITrailer} from "@/models/ITrailersListResponse";
 
 // -----------------------------
 // MovieInfo
@@ -29,50 +30,16 @@ import {PosterPreview} from "../PosterPreview/PosterPreview.tsx";
  * - Trailer section shows loader, error, or iframe
  * - Uses PosterPreview for consistent poster display
  */
-export const MovieInfo = () => {
-    const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
 
-    // -----------------------------
-    // Data fetching
-    // -----------------------------
-    const {
-        data: movie,
-        isLoading,
-        isError,
-        error,
-        refetch
-    } = useMovieDetails(id || '');
+type MovieInfoProps = {
+    movie: IMovieDetails;
+    trailer?: ITrailer;
+};
 
-    const { data: trailerData, isLoading: trailerLoading, isError: trailersError } = useMovieTrailers(id || '');
-    const youtubeTrailer = useMemo(() =>
-            trailerData?.results.find(v => v.site === 'YouTube' && v.type === 'Trailer'),
-        [trailerData]);
+export const MovieInfo = ({movie, trailer}:MovieInfoProps) => {
 
 
-    // -----------------------------
-    // Redirect if no movie ID
-    // -----------------------------
-    if (!id) {
-        navigate('/');
-        return <div>Redirecting...</div>;
-    }
-
-    // -----------------------------
-    // Loading and error states
-    // -----------------------------
-    if (isLoading) return <div>🎬 Info is loading...</div>;
-
-    if (isError || !movie) {
-        return (
-            <div>
-                <h2>Something went wrong!</h2>
-                <p>{error?.message || 'Failed to load movie info'}</p>
-                <button onClick={() => refetch()}>🔄 Try again</button>
-                <button onClick={() => navigate('/')}>← Go back</button>
-            </div>
-        );
-    }
+    const router = useRouter();
 
     // -----------------------------
     // Event Handlers
@@ -81,7 +48,7 @@ export const MovieInfo = () => {
      * Navigate to homepage with genre filter applied
      */
     const handleGenreClick = (genreId: number) => {
-        navigate(`/?genre=${genreId}&page=1`);
+        router.push(`/?genre=${genreId}&page=1`);
     };
 
     // -----------------------------
@@ -98,14 +65,14 @@ export const MovieInfo = () => {
                     className="movie-detail__poster"
                 />
                 <div className="actions">
-                    <button onClick={() => navigate('/')}>← Go back</button>
+                    <button onClick={() => router.push('/')}>← Go back</button>
                 </div>
             </div>
 
             {/* Movie main info */}
             <div className="movie-info">
                 <h1>{movie.title}</h1>
-                {movie.tagline && <p className="tagline">"{movie.tagline}"</p>}
+                {movie.tagline && <p className="tagline">{movie.tagline}</p>}
 
                 {/* Rating using StarsRating component */}
                 <StarsRating
@@ -150,20 +117,18 @@ export const MovieInfo = () => {
                 {/* Trailer section */}
                 <div className="trailer-section">
                     <h3>🎬 Trailer</h3>
-                    {trailerLoading && <p>Loading trailer...</p>}
-                    {trailersError && <p>Failed to load trailer</p>}
-                    {youtubeTrailer ? (
+                    {trailer ? (
                         <iframe
                             width="560"
                             height="315"
-                            src={`https://www.youtube.com/embed/${youtubeTrailer.key}`}
-                            title={youtubeTrailer.name}
+                            src={`https://www.youtube.com/embed/${trailer.key}`}
+                            title={trailer.name}
                             frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
                         ></iframe>
                     ) : (
-                        !trailerLoading && <p>No trailer available</p>
+                        !trailer && <p>No trailer available</p>
                     )}
                 </div>
             </div>
