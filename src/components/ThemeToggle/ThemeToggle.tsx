@@ -64,3 +64,5 @@ export const ThemeToggle = memo(() => {
         </button>
     );
 });
+
+ThemeToggle.displayName = "ThemeToggle";
