@@ -1,8 +1,10 @@
+'use client'
+
 import type {IMovie} from "../../models/IMovie.ts";
-import {ENDPOINTS} from "../../constants/apiUrls.ts";
-import {Link} from "react-router";
-import {PosterPreview} from "../PosterPreview/PosterPreview.tsx";
 import './MovieListCard.css';
+import {PosterPreview} from "@/components/PosterPreview/PosterPreview";
+import {ENDPOINTS} from "@/constants/apiUrls";
+import Link from "next/link";
 
 // -----------------------------
 // MovieCardComponent Props
@@ -13,7 +15,7 @@ import './MovieListCard.css';
  * @property movie - movie data to display, of type IMovie
  * @property variant - visual variant of the card ('default' | 'compact' | 'overlay')
  */
-type MovieInfoProps = {
+interface IMovieInfoProps {
     movie: IMovie;
     variant?: 'default' | 'compact' | 'overlay';
 }
@@ -35,16 +37,16 @@ type MovieInfoProps = {
  * - Movie title is used as alt text for accessibility
  * - Supports compact and overlay variants for different layouts
  */
-const MovieListCard = ({ movie, variant = 'default' }: MovieInfoProps) => {
+const MovieListCard = ({ movie, variant = 'default' }: IMovieInfoProps) => {
     return (
         <div className={`movie-card movie-card--${variant}`}>
             {/* Link to movie details page */}
-            <Link to={ENDPOINTS.MOVIE_DETAILS(movie.id)} className="movie-card__link">
+            <Link href={ENDPOINTS.MOVIE_DETAILS(movie.id)} className="movie-card__link">
                 {/* Movie poster using PosterPreview */}
                 <PosterPreview
                     posterPath={movie.poster_path}
                     size="w400"
-                    alt={movie.title}
+                    alt={movie.title || 'Movie poster'}
                     isClickable={true}
                 />
             </Link>
