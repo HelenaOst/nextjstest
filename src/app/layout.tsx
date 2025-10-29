@@ -2,6 +2,7 @@ import type {Metadata} from "next";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import {Footer} from "@/components/Footer/Footer";
+import ClientLayout from "@/app/ClientLayout";
 
 export const metadata: Metadata = {
   title: "Okten Movies",
@@ -18,7 +19,7 @@ export default function RootLayout({
       <body>
       <Header/>
       <main className="main-content">
-        {children}
+        <ClientLayout>{children}</ClientLayout>
       </main>
       <Footer/>
       </body>

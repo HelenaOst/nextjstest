@@ -1,7 +1,8 @@
+'use client'
 import {memo, useCallback, useContext} from "react";
-import { ThemeContext } from "../../context/ThemeContext.tsx";
 import { Sun, Moon } from "lucide-react";
 import "./ThemeToggle.css";
+import {ThemeContext} from "@/context/ThemeContext";
 
 
 // -----------------------------

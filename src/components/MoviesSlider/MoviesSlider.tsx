@@ -1,8 +1,10 @@
-import { useMoviesSlider } from "../../app/hooks/useMoviesSlider.ts";
-import { ENDPOINTS } from "../../constants/apiUrls.ts";
+'use client'
+
 import './MoviesSlider.css'
-import { useNavigate } from "react-router";
-import { PosterPreview } from "../PosterPreview/PosterPreview.tsx";
+import {PosterPreview} from "@/components/PosterPreview/PosterPreview";
+import {IMovie} from "@/models/IMovie";
+import {useRouter} from "next/navigation";
+import {useEffect, useState} from "react";
 
 // -----------------------------
 // MoviesSlider
@@ -20,28 +22,62 @@ import { PosterPreview } from "../PosterPreview/PosterPreview.tsx";
  * - Handles loading and error states gracefully
  * - Uses backdrop image of movie for visual impact via PosterPreview
  */
-export const MoviesSlider = () => {
-    // -----------------------------
-    // Fetch slider data and navigation state
-    // -----------------------------
-    const { movies, isLoading, isError, currentSlide, nextSlide, prevSlide } = useMoviesSlider();
-    const navigate = useNavigate();
+type MoviesSliderProps = {
+    initialMovies: IMovie[];
+}
+
+// -----------------------------
+// MoviesSlider Component
+// -----------------------------
+
+export const MoviesSlider = ({initialMovies}: MoviesSliderProps) => {
+    const router = useRouter();
+    const [currentSlide, setCurrentSlide] = useState(0);
+    const totalSlides = initialMovies.length;
 
     // -----------------------------
-    // Loading and error states
+    // Navigation functions
     // -----------------------------
-    if (isLoading) return <div>Loading slider...</div>;
-    if (isError) return <div>Error slider...</div>;
+    const nextSlide = () => {
+        setCurrentSlide((prev) => (prev >= totalSlides - 1? 0: prev + 1))
+    }
+    const prevSlide = () => {
+        setCurrentSlide((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1))
+    }
+
+    const handleOpenMovie = (movieID: number) => {
+        router.push(`/movie/${movieID}`);
+    }
+
+    //Автоматично перемикає слайди кожні 5 секунд
+    useEffect(() => {
+        const interval = setInterval(
+            nextSlide,
+            5000
+        )
+        // Спрацює коли компонент демонтується або totalSlides зміниться
+        return () => clearInterval(interval)
+    }, [totalSlides])
+
+    // -----------------------------
+    // Edge cases
+    // -----------------------------
+    if (!initialMovies.length) {
+        return <div className="slider-empty">No movies available</div>
+    }
+
+
 
     // -----------------------------
     // Render slider
     // -----------------------------
+
     return (
         <div className="slider-container">
             <div className="slider-wrapper">
                 {/* Slider track moves horizontally based on currentSlide */}
                 <div className="slider-track" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-                    {movies.map((movie) => (
+                    {initialMovies.map((movie) => (
                         <div key={movie.id} className="slide">
                             <div className="slide-content">
                                 {/* Movie backdrop using PosterPreview */}
@@ -57,7 +93,7 @@ export const MoviesSlider = () => {
                                     <p className="slide-overview">{movie.overview}</p>
                                     <button
                                         className="slide-open-btn"
-                                        onClick={() => navigate(ENDPOINTS.MOVIE_DETAILS(movie.id))}
+                                        onClick={() => handleOpenMovie(movie.id)}
                                     >
                                         Open
                                     </button>

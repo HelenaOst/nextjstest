@@ -1,6 +1,9 @@
+'use client'
+
 import {useRef, useState} from "react";
 import {User} from "lucide-react";
 import "./UserInfo.css";
+import Link from "next/link";
 
 // -----------------------------
 // UserInfo component
@@ -46,9 +49,9 @@ function UserInfo() {
             {/* Dropdown menu */}
             {isOpen && (
                 <div className="menu">
-                    <a href="#" className="menu-item">Profile</a>
-                    <a href="#" className="menu-item">Settings</a>
-                    <a href="#" className="menu-item">Logout</a>
+                    <Link href='#' className="menu-item">Profile</Link>
+                    <Link href='#' className="menu-item">Profile</Link>
+                    <Link href='#' className="menu-item">Logout</Link>
                 </div>
             )}
         </div>
