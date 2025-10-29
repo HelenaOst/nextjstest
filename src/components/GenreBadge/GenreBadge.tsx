@@ -54,8 +54,6 @@ export const GenreBadge = ({
         }
     };
 
-    const isActive = searchParams.get('genre') === genre.id.toString()
-
     // -----------------------------
     // Render
     // -----------------------------
