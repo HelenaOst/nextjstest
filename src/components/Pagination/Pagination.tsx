@@ -10,7 +10,7 @@ import {useRouter, useSearchParams} from "next/navigation";
  * @property totalPages - Total number of pages
  * @property onPageChange - Callback to handle page change
  */
-type PaginationProps = {
+interface IPaginationProps {
     currentPage: number;
     totalPages: number;
 }
@@ -29,7 +29,7 @@ type PaginationProps = {
  * - Input has aria-label="Current Page" for screen readers
  * - Buttons are disabled when at the first or last page
  */
-export const Pagination = ({ totalPages, currentPage }: PaginationProps) => {
+export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
     const router = useRouter();
     const searchParams = useSearchParams();
 

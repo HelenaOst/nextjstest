@@ -1,31 +1,47 @@
-import styles from "./page.module.css";
-import {MoviesSlider} from "@/components/MoviesSlider/MoviesSlider";
+
+import { MoviesSlider } from "@/components/MoviesSlider/MoviesSlider";
 import MoviesList from "@/components/MoviesList/MoviesList";
-import {getTrendingMovies} from "@/services/api.service";
+import { getTrendingMovies, getMovies, getMoviesByGenre, searchMovie, getGenres } from "@/services/api.service";
 
-/**
- * MoviesPage
- *
- * Responsibilities:
- * - Display the main movies page
- * - Renders a slider for trending movies at the top
- * - Renders the list of movies with filters and pagination
- */
+export default async function Home({ searchParams }: { searchParams: Record<string, string> }) {
+    const currentPage = Number(searchParams.page) || 1;
+    const search = searchParams.search || '';
+    const genre = searchParams.genre || '';
 
-export default async function Home() {
+    // Отримуємо всі дані паралельно
+    const [trendingMovies, moviesResponse, genres] = await Promise.all([
+        getTrendingMovies(),
+        (async () => {
+            if (search && search.length >= 3) {
+                return await searchMovie(search, currentPage);
+            } else if (genre) {
+                return await getMoviesByGenre(genre, currentPage);
+            } else {
+                return await getMovies(currentPage);
+            }
+        })(),
+        getGenres()
+    ]);
 
-    //слайдер ---------------------------------
-    const trendingMovies = await getTrendingMovies();
-    // Обмежуємо до 6 фільмів на сервері для слайдеру
     const sliderMovies = trendingMovies.results?.slice(0, 6) || [];
 
     return (
         <div>
-            {/* Trending movies slider */}
-            <MoviesSlider initialMovies={sliderMovies}/>
+            {/* Слайдер тільки на головній */}
+            <MoviesSlider initialMovies={sliderMovies} />
 
-            {/* Full movies list */}
-            <MoviesList />
+            {/* Основний список фільмів */}
+            <MoviesList
+                movies={moviesResponse.results}
+                totalPages={Math.min(moviesResponse.total_pages, 500)}
+                totalResults={moviesResponse.total_results}
+                currentFilter={search ? 'search' : genre ? 'genre' : 'all'}
+                filterValue={search || genre}
+                currentPage={currentPage}
+                genres={genres}
+            />
         </div>
     );
 }
+
+export const revalidate = 300;

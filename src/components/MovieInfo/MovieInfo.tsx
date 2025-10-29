@@ -31,12 +31,12 @@ import {ITrailer} from "@/models/ITrailersListResponse";
  * - Uses PosterPreview for consistent poster display
  */
 
-type MovieInfoProps = {
+interface IMovieInfoProps {
     movie: IMovieDetails;
     trailer?: ITrailer;
-};
+}
 
-export const MovieInfo = ({movie, trailer}:MovieInfoProps) => {
+export const MovieInfo = ({movie, trailer}:IMovieInfoProps) => {
 
 
     const router = useRouter();

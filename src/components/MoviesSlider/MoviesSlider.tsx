@@ -22,7 +22,7 @@ import {useEffect, useState} from "react";
  * - Handles loading and error states gracefully
  * - Uses backdrop image of movie for visual impact via PosterPreview
  */
-type MoviesSliderProps = {
+interface IMoviesSliderProps {
     initialMovies: IMovie[];
 }
 
@@ -30,7 +30,7 @@ type MoviesSliderProps = {
 // MoviesSlider Component
 // -----------------------------
 
-export const MoviesSlider = ({initialMovies}: MoviesSliderProps) => {
+export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
     const router = useRouter();
     const [currentSlide, setCurrentSlide] = useState(0);
     const totalSlides = initialMovies.length;
