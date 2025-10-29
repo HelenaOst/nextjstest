@@ -7,15 +7,24 @@ import {ITrailersListResponse} from "@/models/ITrailersListResponse";
 
 
 const API_KEY = process.env.NEXT_PUBLIC_TMDB_API_KEY
+// --- ДОДАТИ ЦІ РЯДКИ ---
+if (process.env.NODE_ENV === 'development') {
+    console.log('TMDB API Key (Debug):', API_KEY ? 'Loaded' : 'NOT Loaded');
+    console.log('Full ENV object (Debug):', process.env); // Увага: покаже всі змінні!
+}
 
 // -----------------------------
 // Fetch wrapper
 // -----------------------------
 
 const tmdbFetch = async <T>(endpoint: string, params?: Record<string, string | number>): Promise<T> => {
+    // Перевірка ключів
+    if (!API_KEY) {
+        throw new Error('TMDB API Key is not configured');
+    }
 
     // 1. Create full URL
-    const url = new URL(`${API_URLS}${endpoint}`)
+    const url = new URL(`${API_URLS.BASE}${endpoint}`)
 
     // 2. Add API-key
     url.searchParams.append('api_key', API_KEY!)
