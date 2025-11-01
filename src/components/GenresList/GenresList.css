@@ -9,7 +9,6 @@
     border-bottom: 1px solid var(--menu-border-color);
     background: var(--background-color);
     transition: all 0.3s ease;
-    /* Запобігаємо артефактам */
     isolation: isolate;
 }
 
@@ -41,15 +40,12 @@
     overflow: hidden;
     backdrop-filter: blur(10px);
     flex-shrink: 0;
-    /* Виправляємо червоні краї */
     backface-visibility: hidden;
     transform: translateZ(0);
-    /* Вимикаємо outline за замовчуванням */
     outline: none;
 }
 
 .genre-chip:focus {
-    /* Додаємо кращий focus стиль замість дефолтного */
     box-shadow: 0 0 0 3px rgba(var(--accent-color-rgb), 0.3);
 }
 
@@ -161,13 +157,10 @@
     }
 }
 
-/* Додаткові стилі для дуже довгих назв жанрів */
 .genre-chip-long {
     font-size: 0.8rem;
     padding: 0.6rem 0.9rem;
 }
-
-/* Для дуже малих екранів - компактніше */
 @media (max-width: 360px) {
     .genre-chip {
         font-size: 0.7rem;
