@@ -11,6 +11,11 @@ import {notFound} from "next/navigation";
  * - Renders the MovieDetailComponent
  */
 const MovieInfoPage = async ({params}:{params: {id: string}}) => {
+    // Додайте перевірку валідності ID
+    if (!params.id || isNaN(Number(params.id))) {
+        console.log('Invalid movie ID:', params.id);
+        notFound();
+    }
     try {
         // -----------------------------
         // Data fetching
@@ -24,13 +29,11 @@ const MovieInfoPage = async ({params}:{params: {id: string}}) => {
             v => v.site === 'YouTube' && v.type === 'Trailer'
         )
 
-        return
-
-                {/* Render the main movie detail component */}
-                <MovieInfo movie={movie} trailer={youtubeTrailer}/>
+        return <MovieInfo movie={movie} trailer={youtubeTrailer}/>
     } catch (error) {
         // тут можна рендерити помилковий блок або використовувати next's notFound/redirect
-       notFound();
+        console.error('Error fetching movie details:', error);
+        notFound();
     }
 };
 

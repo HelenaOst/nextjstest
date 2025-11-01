@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from "react";
 import './Pagination.css';
-import {useRouter, useSearchParams} from "next/navigation";
+import {usePathname, useRouter, useSearchParams} from "next/navigation";
 
 /**
  * Props for Pagination
@@ -32,6 +32,7 @@ interface IPaginationProps {
 export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const pathname = usePathname();
 
     // Local state to control input
     const [inputValue, setInputValue] = useState(currentPage.toString());
@@ -57,7 +58,7 @@ export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
         params.set('page', page.toString())
 
         // Navigate with updated params
-        router.push(`/?${params.toString()}`)
+        router.push(`${pathname}?${params.toString()}`, { scroll: false });
     }
 
     /**
