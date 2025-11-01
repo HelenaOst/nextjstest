@@ -1,24 +1,33 @@
-// context/ThemeProvider.tsx
 'use client'
 
-import {useEffect, useState} from "react";
-import {ThemeContext} from "@/context/ThemeContext";
+import { useState } from "react"; // useEffect більше не потрібен для ініціалізації
+import { ThemeContext } from "@/context/ThemeContext";
+
+// Функція для ледачої ініціалізації стану
+const getInitialTheme = () => {
+    // Цей код виконується лише один раз при першому рендерингу
+    // У Next.js він виконається лише на клієнті (оскільки це 'use client')
+    if (typeof window !== 'undefined' && window.localStorage) {
+        return localStorage.getItem("theme") || 'light-mode';
+    }
+    return 'light-mode'; // Дефолтне значення для SSR або якщо localStorage недоступний
+};
 
 export const ThemeProvider = ({ children }: {children:React.ReactNode}) => {
-    const [theme, setTheme] = useState('light-mode');
 
-    // Зчитуємо тему з localStorage при першому завантаженні (БЕЗ document.body.className!)
-    useEffect(() => {
-        const savedTheme = localStorage.getItem("theme") || 'light-mode';
-        setTheme(savedTheme);
-    }, [])
+    // Ініціалізуємо стан, передаючи функцію, яка повертає початкове значення
+    // Це замінює старий useEffect
+    const [theme, setTheme] = useState(getInitialTheme);
 
 
     // Зберігаємо тему в localStorage і оновлюємо клас body
     const changeTheme = (newTheme:string) => {
         setTheme(newTheme);
         localStorage.setItem("theme", newTheme);
-        document.body.className = newTheme; // Цей рядок залишаємо для динамічної зміни
+
+        if (typeof document !== 'undefined') {
+            document.body.className = newTheme;
+        }
     }
 
     return (
