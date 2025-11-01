@@ -1,24 +1,46 @@
-// Це буде інлайн-скрипт.
-// Його функція: миттєво додати клас теми до <body>,
-// щоб запобігти "червоному мерехтінню".
+/**
+ * Theme Initialization Script
+ *
+ * This is an inline script that must execute immediately before the page renders.
+ * Its primary function is to apply the saved theme class to the <body> element
+ * synchronously, preventing flash of unstyled content (FOUC) or theme flickering.
+ *
+ * @module ThemeInit
+ * @description Prevents visual "flashing" by applying theme before DOM render
+ */
 
 (function() {
-    // Функція, яка зчитує тему з localStorage і застосовує її
+    /**
+     * Retrieves the saved theme preference from localStorage.
+     *
+     * Attempts to read the user's theme preference from browser storage.
+     * If no valid theme is found or localStorage is unavailable, returns
+     * the default theme.
+     *
+     * @function getThemeClass
+     * @returns {string} Theme class name - either 'dark-mode' or 'light-mode'
+     * @private
+     */
     function getThemeClass() {
         try {
-            // Безпечне зчитування теми з localStorage
+            // Safely attempt to read theme from localStorage
             const savedTheme = localStorage.getItem('theme');
+
+            // Validate that the saved theme is one of our supported options
             if (savedTheme === 'dark-mode' || savedTheme === 'light-mode') {
                 return savedTheme;
             }
         } catch (e) {
-            // Ігноруємо помилки, якщо localStorage недоступний
+            // Silently handle localStorage access errors (e.g., in private browsing mode,
+            // when cookies are disabled, or in environments where localStorage is unavailable)
         }
-        // Дефолтна тема, якщо нічого не знайдено
+
+        // Return default theme if no valid saved preference exists
         return 'light-mode';
     }
 
-    // Застосовуємо клас до body негайно
-    document.documentElement.setAttribute('data-theme', getThemeClass());
-    document.body.className = getThemeClass();
+    // Apply theme class to body immediately to prevent flash
+    const theme = getThemeClass();
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.className = theme;
 })();
