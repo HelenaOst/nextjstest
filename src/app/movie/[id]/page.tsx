@@ -10,19 +10,16 @@ import {notFound} from "next/navigation";
  * - Page wrapper for displaying a single movie's details
  * - Renders the MovieDetailComponent
  */
-const MovieInfoPage = async ({params}:{params: {id: string}}) => {
-    // Додайте перевірку валідності ID
-    if (!params.id || isNaN(Number(params.id))) {
-        console.log('Invalid movie ID:', params.id);
-        notFound();
-    }
+const MovieInfoPage = async ({params}:{params: Promise<{id: string}>}) => {
+    const {id} = await params;
+
     try {
         // -----------------------------
         // Data fetching
         // -----------------------------
         const [movie, trailerData] = await Promise.all([
-            getMovieDetails(params.id),
-            getTrailers(params.id)
+            getMovieDetails(id),
+            getTrailers(id)
         ])
 
         const youtubeTrailer = trailerData?.results.find(

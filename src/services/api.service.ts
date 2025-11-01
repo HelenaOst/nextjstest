@@ -6,7 +6,7 @@ import {IMovieDetails} from "@/models/IMovieDetails";
 import {ITrailersListResponse} from "@/models/ITrailersListResponse";
 
 
-const API_KEY = process.env.NEXT_PUBLIC_TMDB_API_KEY
+const API_KEY = process.env.TMDB_API_KEY;
 // --- ДОДАТИ ЦІ РЯДКИ ---
 if (process.env.NODE_ENV === 'development') {
     console.log('TMDB API Key (Debug):', API_KEY ? 'Loaded' : 'NOT Loaded');
