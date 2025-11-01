@@ -1,24 +1,37 @@
 import Link from 'next/link'
 import './Footer.css';
 
-
 // -----------------------------
-// Footer
+// Footer Component
 // -----------------------------
 
 /**
- * Footer
+ * Site Footer
  *
  * Responsibilities:
- * - Displays the website branding (logo/title and tagline)
- * - Provides navigation links (About, Write for Us, Privacy Policy)
+ * - Displays website branding with logo/title and tagline
+ * - Provides main navigation links for site information
  * - Renders social media icons with accessible labels
- * - Shows copyright notice
+ * - Shows copyright notice and legal information
  *
- * Notes:
- * - Uses semantic <footer> element for accessibility
- * - Social icons use inline SVG for scalability and styling
- * - All links currently use '#' placeholders and should be updated to real URLs
+ * Structure:
+ * - Brand section with site identity
+ * - Navigation links for key pages
+ * - Social media links with SVG icons
+ * - Copyright and legal notice
+ *
+ * Accessibility:
+ * - Uses semantic <footer> element
+ * - Social links have aria-label for screen readers
+ * - Clear navigation structure
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <Footer />
+ * ```
+ *
+ * @returns {JSX.Element} Rendered footer component
  */
 export const Footer = () => {
     return (

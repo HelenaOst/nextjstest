@@ -9,7 +9,6 @@ export const ThemeProvider = ({ children }: {children:React.ReactNode}) => {
     // Зчитуємо тему з localStorage при першому завантаженні
     useEffect(() => {
         const savedTheme = localStorage.getItem("theme") || 'light-mode';
-        // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/set-state-in-effect
         setTheme(savedTheme);
         // застосовуємо клас до body
         document.body.className = savedTheme;

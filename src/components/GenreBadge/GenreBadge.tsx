@@ -3,9 +3,6 @@
 import "./GenreBadge.css";
 import {useRouter, useSearchParams} from "next/navigation";
 
-// -----------------------------
-// Props Interface
-// -----------------------------
 interface IGenreBadgeProps {
     genre: {
         id: number;
@@ -15,17 +12,6 @@ interface IGenreBadgeProps {
     isClickable?: boolean;
 }
 
-// -----------------------------
-// GenreBadge
-// -----------------------------
-
-/**
- * Responsibilities:
- * - Displays genre as a styled badge/button
- * - Handles click navigation to genre-filtered movie list
- * - Can use custom click handler or default navigation
- * - Supports disabled (non-clickable) state
- */
 export const GenreBadge = ({
                                                      genre,
                                                      onClick,

@@ -4,7 +4,7 @@ import './MoviesSlider.css'
 import {PosterPreview} from "@/components/PosterPreview/PosterPreview";
 import {IMovie} from "@/models/IMovie";
 import {useRouter} from "next/navigation";
-import {useEffect, useState} from "react";
+import {useState} from "react"; // Видаляємо useEffect
 
 // -----------------------------
 // MoviesSlider
@@ -13,14 +13,15 @@ import {useEffect, useState} from "react";
 /**
  * Responsibilities:
  * - Displays a horizontal slider of trending movies (max 6 from API)
- * - Uses `useMoviesSlider` hook to fetch movies and handle slider state
- * - Supports navigation between slides
+ * - Supports manual navigation between slides
  * - Allows opening the movie detail page via "Open" button
+ * - Provides user-controlled slide transitions
  *
  * Notes:
  * - Slider works with a transform-based carousel
  * - Handles loading and error states gracefully
  * - Uses backdrop image of movie for visual impact via PosterPreview
+ * - Manual navigation only (no auto-scroll)
  */
 interface IMoviesSliderProps {
     initialMovies: IMovie[];
@@ -41,6 +42,7 @@ export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
     const nextSlide = () => {
         setCurrentSlide((prev) => (prev >= totalSlides - 1? 0: prev + 1))
     }
+
     const prevSlide = () => {
         setCurrentSlide((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1))
     }
@@ -49,24 +51,12 @@ export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
         router.push(`/movie/${movieID}`);
     }
 
-    //Автоматично перемикає слайди кожні 5 секунд
-    useEffect(() => {
-        const interval = setInterval(
-            nextSlide,
-            5000
-        )
-        // Спрацює коли компонент демонтується або totalSlides зміниться
-        return () => clearInterval(interval)
-    }, [totalSlides])
-
     // -----------------------------
     // Edge cases
     // -----------------------------
     if (!initialMovies.length) {
         return <div className="slider-empty">No movies available</div>
     }
-
-
 
     // -----------------------------
     // Render slider

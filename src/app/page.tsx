@@ -1,6 +1,7 @@
 import { MoviesSlider } from "@/components/MoviesSlider/MoviesSlider";
 import MoviesList from "@/components/MoviesList/MoviesList";
 import { getTrendingMovies, getMovies, getMoviesByGenre, searchMovie, getGenres } from "@/services/api.service";
+import GenresList from "@/components/GenresList/GenresList";
 
 export default async function Home({
                                        searchParams
@@ -33,6 +34,7 @@ export default async function Home({
     return (
         <div>
             <MoviesSlider initialMovies={sliderMovies} />
+            <GenresList genres={genres} selectedGenreId={genreId} />
             <MoviesList
                 movies={moviesResponse.results}
                 totalPages={Math.min(moviesResponse.total_pages, 500)}

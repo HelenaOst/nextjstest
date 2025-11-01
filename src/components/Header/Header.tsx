@@ -73,9 +73,6 @@ const Header = () => {
             {/* Search Bar */}
             <SearchBar/>
 
-            {/* Genres Dropdown */}
-            <GenresList />
-
             {/* User Controls */}
             <div className="header-controls">
                 <ThemeToggle />
