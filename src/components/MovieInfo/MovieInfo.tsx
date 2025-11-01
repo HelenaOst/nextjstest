@@ -84,7 +84,15 @@ export const MovieInfo = ({movie, trailer}:IMovieInfoProps) => {
                 <div className="movie-meta">
                     <div className="movie-meta-item">
                         <span className="movie-meta-icon">📅</span>
-                        <span>Release year: <span className="movie-meta-text">{new Date(movie.release_date).getFullYear()}</span></span>
+                        <span>
+            Release year:
+            <span className="movie-meta-text">
+                {movie.release_date
+                    ? new Date(movie.release_date).getFullYear() || 'N/A' // Якщо getFullYear() поверне NaN (falsey), показуємо N/A
+                    : 'N/A'
+                }
+            </span>
+        </span>
                     </div>
                     <div className="movie-meta-item">
                         <span className="movie-meta-icon">⏱️</span>
