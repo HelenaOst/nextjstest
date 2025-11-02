@@ -11,27 +11,6 @@ import GenresList from "@/components/GenresList/GenresList";
  * - Search: When user provides a search query (minimum 3 characters)
  * - Genre filter: When user selects a specific genre
  * - Default: Shows all movies when no filters are applied
- *
- * @component
- * @async
- * @param {Object} props - Component props
- * @param {Promise<Object>} props.searchParams - URL search parameters (Next.js 15+ async params)
- * @param {string} [props.searchParams.page] - Current page number for pagination
- * @param {string} [props.searchParams.search] - Search query string (min 3 characters to trigger search)
- * @param {string} [props.searchParams.genre] - Selected genre ID for filtering
- * @returns {Promise<JSX.Element>} Rendered home page with slider, genres, and movies list
- *
- * @example
- * // Default view (all movies, page 1)
- * <Home searchParams={Promise.resolve({})} />
- *
- * @example
- * // Search mode
- * <Home searchParams={Promise.resolve({ search: 'inception', page: '2' })} />
- *
- * @example
- * // Genre filter mode
- * <Home searchParams={Promise.resolve({ genre: '28', page: '1' })} />
  */
 export default async function Home({
                                        searchParams
@@ -103,7 +82,5 @@ export default async function Home({
  *
  * Revalidates the page every 300 seconds (5 minutes) to keep content fresh
  * while maintaining the performance benefits of static generation.
- *
- * @constant {number}
  */
 export const revalidate = 300;

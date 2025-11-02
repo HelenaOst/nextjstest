@@ -10,8 +10,6 @@ import {ThemeProvider} from "@/context/ThemeProvider";
  *
  * Defines SEO-critical information including title and description
  * that will be rendered in the document head.
- *
- * @type {Metadata}
  */
 export const metadata: Metadata = {
     title: "Okten Movies",
@@ -26,9 +24,6 @@ export const metadata: Metadata = {
  * reads the saved theme from localStorage and applies it to the body element.
  *
  * CRITICAL: Must be inline (not external) to execute before any paint.
- *
- * @constant {string}
- * @see {@link https://web.dev/cls/|Cumulative Layout Shift}
  */
 const themeSetterScript = `
 (function() {
@@ -57,20 +52,6 @@ const themeSetterScript = `
  * - Header (persistent navigation)
  * - Main content area with ClientLayout wrapper
  * - Footer (persistent footer)
- *
- * @component
- * @param {Object} props - Component props
- * @param {React.ReactNode} props.children - Page content to be rendered within the layout
- * @returns {JSX.Element} Complete HTML document structure with layout
- *
- * @example
- * // Automatically wraps all pages in the application
- * // app/page.tsx content will be passed as children
- *
- * @remarks
- * - Uses suppressHydrationWarning to prevent warnings from theme script and body className
- * - Theme script modifies DOM before React hydration (intentional hydration mismatch)
- * - Script is safe as it only sets a single className before hydration begins
  */
 export default function RootLayout({
                                        children,
