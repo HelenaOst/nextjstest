@@ -4,12 +4,7 @@ import type {IGenre} from "@/models/IGenre";
 import './GenresList.css';
 import {useRouter, useSearchParams} from "next/navigation";
 
-/**
- * GenresList Component Props
- * @interface IGenrePanelProps
- * @property {IGenre[]} genres - Array of available movie genres from TMDB API
- * @property {string} selectedGenreId - Currently active genre ID (empty string if none selected)
- */
+// GenresList Component Props
 interface IGenrePanelProps {
     genres: IGenre[];
     selectedGenreId: string;
@@ -28,19 +23,6 @@ interface IGenrePanelProps {
  * - Auto-reset to page 1 when changing genres
  * - Clears search query when genre is selected (mutually exclusive filters)
  * - Dynamic styling for long genre names
- * - Accessible with ARIA attributes
- *
- * @component
- * @param {IGenrePanelProps} props - Component props
- * @returns {JSX.Element} Rendered genres filter panel
- *
- * @example
- * // With no genre selected
- * <GenresList genres={allGenres} selectedGenreId="" />
- *
- * @example
- * // With Action genre selected
- * <GenresList genres={allGenres} selectedGenreId="28" />
  */
 export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) {
     const router = useRouter();
@@ -52,15 +34,6 @@ export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) 
      * Behavior:
      * - If clicking the currently selected genre: deselects it (toggle off)
      * - If clicking a different genre: selects it and updates URL
-     *
-     * URL parameter updates:
-     * - genre: Set to clicked genre ID (or removed if toggling off)
-     * - search: Removed (genre filter replaces search)
-     * - page: Reset to 1 (prevent pagination issues)
-     *
-     * @function
-     * @param {string} genreId - ID of the clicked genre
-     * @returns {void}
      */
     const handleGenreClick = (genreId: string) => {
         const params = new URLSearchParams(searchParams.toString());
@@ -82,12 +55,8 @@ export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) 
 
     /**
      * Handles "All Movies" button click.
-     *
      * Clears all filters (genre and search) to show unfiltered movie list.
      * Preserves pagination if user was browsing all movies.
-     *
-     * @function
-     * @returns {void}
      */
     const handleAllClick = () => {
         const params = new URLSearchParams(searchParams.toString());
@@ -102,19 +71,6 @@ export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) 
      * Applies conditional classes based on:
      * - Selection state: 'genre-chip-active' if genre is selected
      * - Name length: 'genre-chip-long' for names exceeding 12 characters
-     *
-     * @function
-     * @param {string} genreName - Display name of the genre
-     * @param {string} genreId - Unique identifier of the genre
-     * @returns {string} Concatenated CSS class names
-     *
-     * @example
-     * getGenreClassName("Action", "28")
-     * // Returns: "genre-chip" or "genre-chip genre-chip-active"
-     *
-     * @example
-     * getGenreClassName("Science Fiction", "878")
-     * // Returns: "genre-chip genre-chip-long" (name > 12 chars)
      */
     const getGenreClassName = (genreName: string, genreId: string) => {
         const baseClass = `genre-chip ${selectedGenreId === genreId ? 'genre-chip-active' : ''}`;

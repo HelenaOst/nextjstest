@@ -1,13 +1,6 @@
 import "./StarsRating.css";
 
-/**
- * StarsRating Component Props
- * @interface IStarsRatingProps
- * @property {number} rating - Rating value from 0 to 10 (TMDB API format)
- * @property {number} voteCount - Total number of user votes for this rating
- * @property {number} [maxStars=5] - Maximum number of stars to display (typically 5)
- * @property {boolean} [showDetails=true] - Whether to show numeric rating and vote count text
- */
+// StarsRating Component Props
 interface IStarsRatingProps {
     rating: number;
     voteCount: number;
@@ -33,25 +26,6 @@ interface IStarsRatingProps {
  * - Optional numeric details (rating/10 and vote count)
  * - Formatted vote count with locale-aware thousands separators
  * - Configurable number of stars (defaults to 5)
- *
- * @component
- * @param {IStarsRatingProps} props - Component props
- * @returns {JSX.Element} Rendered star rating display
- *
- * @example
- * // Full display with details (default)
- * <StarsRating rating={8.5} voteCount={12450} />
- * // Renders: ⭐⭐⭐⭐⭐ 8.5/10 (12,450 votes)
- *
- * @example
- * // Stars only (no numeric details)
- * <StarsRating rating={7.2} voteCount={3200} showDetails={false} />
- * // Renders: ⭐⭐⭐⭐ (3.6 stars filled)
- *
- * @example
- * // Custom star count
- * <StarsRating rating={8.0} voteCount={5000} maxStars={10} />
- * // Renders: 8 out of 10 stars filled
  */
 export const StarsRating = ({
                                 rating,
@@ -61,14 +35,6 @@ export const StarsRating = ({
                             }: IStarsRatingProps) => {
     /**
      * Converts TMDB's 10-point rating to 5-star scale.
-     *
-     * Calculation: rating / 2
-     * - 10.0 → 5.0 stars (perfect)
-     * - 7.5 → 3.75 stars
-     * - 5.0 → 2.5 stars
-     * - 0.0 → 0 stars
-     *
-     * @type {number}
      */
     const starRating = (rating / 2);
 

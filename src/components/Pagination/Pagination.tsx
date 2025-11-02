@@ -4,12 +4,7 @@ import {useEffect, useState} from "react";
 import './Pagination.css';
 import {usePathname, useRouter, useSearchParams} from "next/navigation";
 
-/**
- * Pagination Component Props
- * @interface IPaginationProps
- * @property {number} currentPage - Current active page number (1-indexed)
- * @property {number} totalPages - Total number of pages available
- */
+// Pagination Component Props
 interface IPaginationProps {
     currentPage: number;
     totalPages: number;
@@ -31,22 +26,6 @@ interface IPaginationProps {
  * - Disabled states for boundary pages
  * - Preserves other URL parameters (search, genre, etc.)
  * - No scroll on navigation (maintains viewport position)
- *
- * @component
- * @param {IPaginationProps} props - Component props
- * @returns {JSX.Element} Rendered pagination controls
- *
- * @example
- * // Basic usage with 50 total pages, currently on page 5
- * <Pagination currentPage={5} totalPages={50} />
- *
- * @example
- * // First page (Previous button disabled)
- * <Pagination currentPage={1} totalPages={100} />
- *
- * @example
- * // Last page (Next button disabled)
- * <Pagination currentPage={20} totalPages={20} />
  */
 export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
     const router = useRouter();
@@ -56,10 +35,8 @@ export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
     /**
      * Local state for controlled input field.
      *
-     * Maintains the input value independently from currentPage to allow
+     * Maintains the input value independently of currentPage to allow
      * users to type without immediate navigation. Syncs back on submit.
-     *
-     * @type {string}
      */
     const [inputValue, setInputValue] = useState(currentPage.toString());
 
@@ -68,8 +45,6 @@ export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
      *
      * When currentPage changes (e.g., from Previous/Next buttons or
      * external navigation), updates the input field to match.
-     *
-     * @effect
      */
     useEffect(() => {
         setInputValue(currentPage.toString());
@@ -85,10 +60,6 @@ export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
      * - Preserves all existing query parameters (search, genre, etc.)
      * - Updates only the 'page' parameter
      * - Uses scroll: false to maintain viewport position
-     *
-     * @function
-     * @param {number} page - Target page number (will be clamped to valid range)
-     * @returns {void}
      */
     const goToPage = (page: number) => {
         // Clamp page number to valid range
@@ -112,9 +83,6 @@ export const Pagination = ({ totalPages, currentPage }: IPaginationProps) => {
      * Triggered by:
      * - Enter key press
      * - Input blur (clicking outside)
-     *
-     * @function
-     * @returns {void}
      */
     const handleInputSubmit = () => {
         const page = parseInt(inputValue, 10);

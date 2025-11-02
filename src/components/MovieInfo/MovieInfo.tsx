@@ -8,12 +8,7 @@ import {useRouter} from "next/navigation";
 import {IMovieDetails} from "@/models/IMovieDetails";
 import {ITrailer} from "@/models/ITrailersListResponse";
 
-/**
- * MovieInfo Component Props
- * @interface IMovieInfoProps
- * @property {IMovieDetails} movie - Complete movie details from TMDB API
- * @property {ITrailer} [trailer] - Optional YouTube trailer information
- */
+// MovieInfo Component Props
 interface IMovieInfoProps {
     movie: IMovieDetails;
     trailer?: ITrailer;
@@ -32,21 +27,6 @@ interface IMovieInfoProps {
  * - Genre badges (clickable filters)
  * - Synopsis/overview
  * - Embedded YouTube trailer (if available)
- *
- * @component
- * @param {IMovieInfoProps} props - Component props
- * @returns {JSX.Element} Rendered movie details page
- *
- * @example
- * // With trailer
- * <MovieInfo
- *   movie={movieData}
- *   trailer={{ key: 'dQw4w9WgXcQ', name: 'Official Trailer' }}
- * />
- *
- * @example
- * // Without trailer
- * <MovieInfo movie={movieData} />
  */
 export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
     const router = useRouter();
@@ -56,10 +36,6 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
      *
      * Navigates to homepage with the selected genre filter applied.
      * Resets pagination to page 1 to ensure results are available.
-     *
-     * @function
-     * @param {number} genreId - ID of the clicked genre
-     * @returns {void}
      */
     const handleGenreClick = (genreId: number) => {
         router.push(`/?genre=${genreId}&page=1`);
@@ -74,7 +50,7 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
             <div className="movie-poster">
                 <PosterPreview
                     posterPath={movie.poster_path}
-                    size="w500" // Medium-high resolution for detail page
+                    size="w500"
                     alt={movie.title}
                     className="movie-detail__poster"
                 />
@@ -146,7 +122,6 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
 
                 {/*
                   Genre badges: Clickable chips that filter movies by genre.
-                  Uses consistent GenreBadge component for uniform styling.
                 */}
                 <div className="genres">
                     {movie.genres.map(genre => (
@@ -177,7 +152,6 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
                             height="315"
                             src={`https://www.youtube.com/embed/${trailer.key}`}
                             title={trailer.name}
-                            frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
                         ></iframe>

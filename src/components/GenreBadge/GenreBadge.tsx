@@ -3,20 +3,8 @@
 import "./GenreBadge.css";
 import {useRouter, useSearchParams} from "next/navigation";
 
-/**
- * Genre data structure
- * @typedef {Object} Genre
- * @property {number} id - Unique genre identifier from TMDB API
- * @property {string} name - Display name of the genre (e.g., "Action", "Comedy")
- */
 
-/**
- * GenreBadge Component Props
- * @interface IGenreBadgeProps
- * @property {Genre} genre - Genre object containing id and name
- * @property {(genreId: number) => void} [onClick] - Optional custom click handler (overrides default navigation)
- * @property {boolean} [isClickable=true] - Whether the badge is interactive (default: true)
- */
+// GenreBadge Component Props
 interface IGenreBadgeProps {
     genre: {
         id: number;
@@ -29,6 +17,7 @@ interface IGenreBadgeProps {
 /**
  * Genre Badge Component
  *
+ * Responsibilities:
  * An interactive button that represents a movie genre. Can be used as a filter
  * to navigate to movies of a specific genre, or as a display-only badge.
  *
@@ -41,25 +30,6 @@ interface IGenreBadgeProps {
  * - Sets 'genre' param to selected genre ID
  * - Resets 'page' to 1 (avoid empty results from pagination)
  * - Clears 'search' param (genre filter takes precedence)
- *
- * @component
- * @param {IGenreBadgeProps} props - Component props
- * @returns {JSX.Element} Rendered genre badge button
- *
- * @example
- * // Interactive genre filter (default behavior)
- * <GenreBadge genre={{ id: 28, name: "Action" }} />
- *
- * @example
- * // Display-only badge (non-clickable)
- * <GenreBadge genre={{ id: 35, name: "Comedy" }} isClickable={false} />
- *
- * @example
- * // Custom click handler
- * <GenreBadge
- *   genre={{ id: 18, name: "Drama" }}
- *   onClick={(genreId) => console.log(`Selected genre: ${genreId}`)}
- * />
  */
 export const GenreBadge = ({
                                genre,
@@ -76,14 +46,6 @@ export const GenreBadge = ({
      * 1. If not clickable, do nothing
      * 2. If custom onClick provided, execute it
      * 3. Otherwise, update URL params and navigate
-     *
-     * URL updates (default behavior):
-     * - genre: Set to clicked genre ID
-     * - page: Reset to 1 (prevent pagination issues)
-     * - search: Removed (genre filter replaces search)
-     *
-     * @function
-     * @returns {void}
      */
     const handleClick = () => {
         if (!isClickable) return;

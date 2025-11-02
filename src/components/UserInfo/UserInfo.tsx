@@ -23,26 +23,10 @@ import Link from "next/link";
  * - Stays open while mouse is over button or menu
  * - Closes after 300ms delay when mouse leaves entire area
  * - Delay allows users to move cursor between button and menu without closing
- *
- * @component
- * @returns {JSX.Element} Rendered user menu with dropdown
- *
- * @example
- * // Basic usage in header
- * <UserInfo />
- *
- * @example
- * // User interaction flow:
- * // 1. Mouse enters → Menu opens immediately
- * // 2. Mouse leaves → 300ms timer starts
- * // 3. Mouse re-enters within 300ms → Timer cancelled, menu stays open
- * // 4. 300ms elapses → Menu closes
  */
 function UserInfo() {
     /**
      * Controls dropdown menu visibility.
-     *
-     * @type {boolean}
      */
     const [isOpen, setIsOpen] = useState(false);
 
@@ -52,8 +36,6 @@ function UserInfo() {
      * Stores the timer ID to allow cancellation if user re-enters
      * the menu area before the delay completes. Prevents jarring
      * close-reopen behavior during rapid mouse movements.
-     *
-     * @type {React.MutableRefObject<number | null>}
      */
     const timeoutRef = useRef<number | null>(null);
 
@@ -63,9 +45,6 @@ function UserInfo() {
      * Opens the dropdown menu immediately and cancels any pending
      * close timer to prevent the menu from closing if the user
      * quickly moves their cursor back.
-     *
-     * @function
-     * @returns {void}
      */
     const handleMouseEnter = () => {
         // Cancel pending close timeout if user re-enters quickly
@@ -86,9 +65,6 @@ function UserInfo() {
      * - Allows natural mouse movement patterns
      * - Prevents frustration from menu disappearing too quickly
      * - Common UX pattern in desktop applications
-     *
-     * @function
-     * @returns {void}
      */
     const handleMouseLeave = () => {
         // Schedule menu closure after 300ms delay

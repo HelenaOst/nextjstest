@@ -1,22 +1,12 @@
 'use client'
 
-import type {IMovie} from "../../models/IMovie.ts";
-import type {IGenre} from "../../models/IGenre.ts";
+import type {IMovie} from "@/models/IMovie";
+import type {IGenre} from "@/models/IGenre";
 import "./MoviesList.css";
 import MovieListCard from "@/components/MovieListCard/MovieListCard";
 import {Pagination} from "@/components/Pagination/Pagination";
 
-/**
- * MoviesList Component Props
- * @interface IMoviesListProps
- * @property {IMovie[]} movies - Array of movie objects to display
- * @property {number} totalPages - Total number of pages available for pagination
- * @property {number} totalResults - Total count of movies matching the current filter
- * @property {'all' | 'search' | 'genre'} currentFilter - Active filter type
- * @property {string} filterValue - Current filter value (search query or genre ID)
- * @property {number} currentPage - Current active page number (1-indexed)
- * @property {IGenre[]} genres - Array of all available genres (for name lookup)
- */
+// MoviesList Component Props
 interface IMoviesListProps {
     movies: IMovie[];
     totalPages: number;
@@ -43,46 +33,6 @@ interface IMoviesListProps {
  * - Empty state with contextual messaging
  * - Pagination for large result sets (hidden if only 1 page)
  * - Genre name resolution from ID
- *
- * @component
- * @param {IMoviesListProps} props - Component props
- * @returns {JSX.Element} Rendered movies grid with pagination
- *
- * @example
- * // All movies (no filter)
- * <MoviesList
- *   movies={allMovies}
- *   currentFilter="all"
- *   filterValue=""
- *   currentPage={1}
- *   totalPages={50}
- *   totalResults={1000}
- *   genres={genres}
- * />
- *
- * @example
- * // Search results
- * <MoviesList
- *   movies={searchResults}
- *   currentFilter="search"
- *   filterValue="inception"
- *   currentPage={1}
- *   totalPages={3}
- *   totalResults={52}
- *   genres={genres}
- * />
- *
- * @example
- * // Genre filtered
- * <MoviesList
- *   movies={actionMovies}
- *   currentFilter="genre"
- *   filterValue="28"
- *   currentPage={2}
- *   totalPages={15}
- *   totalResults={298}
- *   genres={genres}
- * />
  */
 const MoviesList = ({
                         movies,
@@ -98,8 +48,6 @@ const MoviesList = ({
      *
      * Looks up the genre name from the genres array using the filterValue
      * (which contains genre ID when currentFilter === 'genre').
-     *
-     * @type {string | undefined}
      */
     const genreName = genres.find(g => g.id === Number(filterValue))?.name;
 

@@ -25,18 +25,6 @@ import {useRouter, useSearchParams} from "next/navigation";
  * - Clears genre filter when searching (mutually exclusive)
  * - Resets to page 1 on new search
  * - Clears input field after submission
- *
- * @component
- * @returns {JSX.Element} Rendered search bar with form controls
- *
- * @example
- * // Basic usage in header
- * <SearchBar />
- *
- * @example
- * // User types "inc" → Shows "Type 0 more characters to search"
- * // User types "ince" → Search button becomes enabled
- * // User clicks search → Navigates to /?search=ince
  */
 const SearchBar = () => {
     const router = useRouter();
@@ -47,17 +35,11 @@ const SearchBar = () => {
      *
      * Maintains the search query value independently from URL to allow
      * real-time validation without triggering navigation on each keystroke.
-     *
-     * @type {string}
      */
     const [localSearchInput, setLocalSearchInput] = useState('');
 
     /**
      * Updates local input state on user typing.
-     *
-     * @function
-     * @param {string} value - New input value
-     * @returns {void}
      */
     const handleInputChange = (value: string) => {
         setLocalSearchInput(value);
@@ -78,10 +60,6 @@ const SearchBar = () => {
      * - Creates fresh URL with only 'search' parameter
      * - Removes genre filter (mutually exclusive)
      * - Resets pagination (implied by fresh params)
-     *
-     * @function
-     * @param {React.FormEvent} [e] - Optional form submit event
-     * @returns {void}
      */
     const handleSearch = (e?: React.FormEvent) => {
         if (e) e.preventDefault();
@@ -106,9 +84,6 @@ const SearchBar = () => {
      *
      * Preserves other URL parameters (like genre) if they exist,
      * allowing users to return to their previous filter state.
-     *
-     * @function
-     * @returns {void}
      */
     const handleClearSearch = () => {
         // Clear local input
@@ -132,10 +107,6 @@ const SearchBar = () => {
      *
      * Provides keyboard shortcut for search submission as an
      * alternative to clicking the search button.
-     *
-     * @function
-     * @param {React.KeyboardEvent} e - Keyboard event
-     * @returns {void}
      */
     const handleKeyDown = (e: React.KeyboardEvent) => {
         if (e.key === 'Enter') {
@@ -146,16 +117,12 @@ const SearchBar = () => {
     /**
      * Number of characters remaining to meet minimum requirement.
      * Used for user feedback in hint message.
-     *
-     * @type {number}
      */
     const charsNeeded = 3 - localSearchInput.length;
 
     /**
      * Whether search can be submitted (meets minimum length).
      * Used to enable/disable submit button.
-     *
-     * @type {boolean}
      */
     const canSearch = localSearchInput.trim().length >= 3;
 

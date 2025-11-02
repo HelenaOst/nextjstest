@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
                 hostname: 'image.tmdb.org',
             },
         ],
+        formats: ['image/avif', 'image/webp'],
     },
 };
 

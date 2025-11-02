@@ -4,17 +4,7 @@ import './PosterPreview.css'
 import {getImageUrl} from "@/constants/apiUrls";
 import Image from "next/image";
 
-/**
- * PosterPreview Component Props
- * @interface IPosterPreviewProps
- * @property {string | null} posterPath - TMDB image path (e.g., "/abc123.jpg"), null if no poster available
- * @property {'w200' | 'w300' | 'w400' | 'w500' | 'original'} [size='w500'] - Image resolution from TMDB API
- * @property {string} [alt='Movie poster'] - Alt text for accessibility and SEO
- * @property {string} [className=''] - Additional CSS classes for custom styling
- * @property {() => void} [onClick] - Optional click handler for interactive posters
- * @property {boolean} [isClickable=false] - Whether poster should be interactive (adds hover effects, keyboard support)
- * @property {boolean} [priority=false] - Next.js Image priority loading (use for above-fold images)
- */
+// PosterPreview Component Props
 interface IPosterPreviewProps {
     posterPath: string | null;
     size?: 'w200' | 'w300' | 'w400' | 'w500' | 'original';
@@ -47,33 +37,6 @@ interface IPosterPreviewProps {
  * - w400: Default grid cards
  * - w500: Detail pages, featured items
  * - original: Hero sections, full-screen displays
- *
- * @component
- * @param {IPosterPreviewProps} props - Component props
- * @returns {JSX.Element} Rendered optimized poster image
- *
- * @example
- * // Basic usage (default size)
- * <PosterPreview posterPath="/abc123.jpg" alt="Inception" />
- *
- * @example
- * // Clickable poster in movie card
- * <PosterPreview
- *   posterPath="/def456.jpg"
- *   size="w400"
- *   alt="The Matrix"
- *   isClickable={true}
- *   onClick={() => router.push('/movie/603')}
- * />
- *
- * @example
- * // Hero slider with priority loading
- * <PosterPreview
- *   posterPath="/ghi789.jpg"
- *   size="original"
- *   priority={true}
- *   alt="Interstellar"
- * />
  */
 export const PosterPreview = ({
                                   posterPath,
@@ -89,9 +52,6 @@ export const PosterPreview = ({
      *
      * Maps TMDB size strings to actual pixel dimensions.
      * Maintains standard poster aspect ratio (2:3).
-     *
-     * @constant
-     * @type {Record<string, {width: number, height: number}>}
      */
     const sizeMap = {
         w200: {width: 200, height: 300},
@@ -104,8 +64,6 @@ export const PosterPreview = ({
     /**
      * Selected dimensions based on requested size.
      * Used for Next.js Image width/height props.
-     *
-     * @type {{width: number, height: number}}
      */
     const dimensions = sizeMap[size];
 
@@ -114,9 +72,6 @@ export const PosterPreview = ({
      *
      * Only executes if onClick handler is provided.
      * Used for navigation to movie details or modal opens.
-     *
-     * @function
-     * @returns {void}
      */
     const handleClick = () => {
         if (onClick) {
@@ -129,10 +84,6 @@ export const PosterPreview = ({
      *
      * Enables keyboard users to interact with clickable posters using
      * Enter or Space keys (standard button behavior).
-     *
-     * @function
-     * @param {React.KeyboardEvent} event - Keyboard event
-     * @returns {void}
      */
     const handleKeyPress = (event: React.KeyboardEvent) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -152,7 +103,6 @@ export const PosterPreview = ({
         >
             {/*
               Next.js optimized image component.
-              - Automatic format selection (WebP/AVIF)
               - Lazy loading by default (unless priority=true)
               - Responsive srcset generation
               - Automatic blur placeholder
@@ -164,7 +114,7 @@ export const PosterPreview = ({
                 width={dimensions.width}
                 height={dimensions.height}
                 sizes={`(max-width: 768px) 50vw, ${dimensions.width}px`} // Responsive sizing hints
-                priority={priority} // Skip lazy loading for critical images
+                priority={priority}
             />
         </div>
     );

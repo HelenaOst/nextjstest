@@ -20,26 +20,13 @@ import Link from "next/link";
  * - Theme switcher (light/dark mode)
  * - User profile/info display
  * - Scroll-aware styling (adds shadow/background on scroll)
- *
- * Layout structure:
- * - Logo (left) → Search bar (center) → Controls (right)
- * - Sticky positioning for persistent visibility
- *
- * @component
- * @returns {JSX.Element} Rendered header navigation
- *
- * @example
- * // Used in RootLayout - automatically wraps all pages
- * <Header />
  */
-const Header = () => {
+export default function Header() {
     const router = useRouter();
 
     /**
      * Tracks whether user has scrolled down the page.
      * Used to apply visual changes to header (shadow, background opacity).
-     *
-     * @type {boolean}
      */
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -51,10 +38,6 @@ const Header = () => {
      *
      * Prevents default anchor behavior to use Next.js router
      * for client-side navigation without full page reload.
-     *
-     * @function
-     * @param {React.MouseEvent<HTMLAnchorElement>} e - Click event
-     * @returns {void}
      */
     const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault();
@@ -70,16 +53,11 @@ const Header = () => {
      *
      * Cleanup: Removes event listener on component unmount to
      * prevent memory leaks.
-     *
-     * @effect
      */
     useEffect(() => {
         /**
          * Scroll event handler.
          * Updates isScrolled state based on vertical scroll position.
-         *
-         * @function
-         * @returns {void}
          */
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 10);
@@ -116,5 +94,3 @@ const Header = () => {
         </header>
     );
 };
-
-export default Header;

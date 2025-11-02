@@ -6,7 +6,6 @@ import {ThemeContext} from "@/context/ThemeContext";
 
 /**
  * Theme type definition
- * @typedef {'light-mode' | 'dark-mode'} Theme
  */
 type Theme = "light-mode" | "dark-mode";
 
@@ -15,9 +14,6 @@ type Theme = "light-mode" | "dark-mode";
  *
  * Defines the translateX values for the slider element that
  * indicates the currently active theme.
- *
- * @constant
- * @type {{light: number, dark: number}}
  */
 const SLIDER_POSITIONS = { light: 0, dark: 28 };
 
@@ -39,20 +35,6 @@ const SLIDER_POSITIONS = { light: 0, dark: 28 };
  * - Sun icon (left) - Represents light mode
  * - Moon icon (right) - Represents dark mode
  * - Animated slider - Moves between icons to indicate active theme
- *
- * @component
- * @memoized
- * @returns {JSX.Element} Rendered theme toggle switch
- *
- * @example
- * // Basic usage in header
- * <ThemeToggle />
- *
- * @example
- * // Component automatically reads/updates theme from ThemeContext
- * // User clicks → Theme changes → localStorage updates → Body class updates
- *
- * @requires ThemeContext - Must be used within ThemeProvider
  */
 export const ThemeToggle = memo(() => {
     // Access theme state and updater from context
@@ -61,8 +43,6 @@ export const ThemeToggle = memo(() => {
     /**
      * Whether light mode is currently active.
      * Used for conditional styling and slider positioning.
-     *
-     * @type {boolean}
      */
     const isLight = theme === "light-mode";
 
@@ -77,9 +57,6 @@ export const ThemeToggle = memo(() => {
      * 1. Determines opposite theme
      * 2. Calls changeTheme from context
      * 3. Context updates localStorage and body className
-     *
-     * @function
-     * @returns {void}
      */
     const handleToggle = useCallback(() => {
         const newTheme: Theme = isLight ? "dark-mode" : "light-mode";
@@ -89,8 +66,6 @@ export const ThemeToggle = memo(() => {
     /**
      * Dynamic ARIA label for accessibility.
      * Announces the action that will occur on click.
-     *
-     * @type {string}
      */
     const ariaLabel = isLight
         ? "Switch to dark mode"
@@ -101,8 +76,8 @@ export const ThemeToggle = memo(() => {
             className="theme-toggle"
             onClick={handleToggle}
             aria-label={ariaLabel}
-            aria-pressed={!isLight} // Pressed state for dark mode (toggle switch semantics)
-            role="switch" // Semantic role for toggle switches
+            aria-pressed={!isLight}
+            role="switch"
             type="button"
         >
             {/*
