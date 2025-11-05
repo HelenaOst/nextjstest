@@ -4,132 +4,57 @@ import { useState } from "react";
 import { ThemeContext } from "@/context/ThemeContext";
 
 /**
- * Retrieves the initial theme preference.
+ * Helper function to determine the initial theme value.
  *
- * Lazy initialization function that reads the theme from localStorage
- * on the client side. This function is called only once during the
- * first render, avoiding unnecessary re-execution on subsequent renders.
+ * Runs only on the client side. If localStorage is available,
+ * it retrieves the previously saved theme. Otherwise, it defaults to 'light-mode'.
  *
- * Execution context:
- * - Runs only on client (component has 'use client' directive)
- * - Called once during useState initialization
- * - Not called on SSR (returns default immediately)
- *
- * Fallback strategy:
- * 1. Try to read from localStorage (persisted user preference)
- * 2. If localStorage unavailable or empty, return 'light-mode'
- * 3. If window is undefined (SSR), return 'light-mode'
- *
- * @function
- * @returns {string} Theme value - either 'light-mode' or 'dark-mode'
- *
- * @example
- * // First visit (no localStorage)
- * getInitialTheme() // Returns: 'light-mode'
- *
- * @example
- * // Returning user (localStorage exists)
- * getInitialTheme() // Returns: 'dark-mode' (if previously saved)
+ * This logic prevents hydration mismatch by avoiding direct access
+ * to browser APIs during SSR (Server-Side Rendering).
  */
 const getInitialTheme = () => {
-    // Client-side check: Ensure we're in browser environment
     if (typeof window !== 'undefined' && window.localStorage) {
-        // Read from localStorage, fallback to 'light-mode' if empty
+        // Retrieve saved theme or fallback to light mode
         return localStorage.getItem("theme") || 'light-mode';
     }
 
-    // SSR or localStorage unavailable: Return default theme
+    // Default theme for SSR environment
     return 'light-mode';
 };
 
 /**
- * Theme Provider Component
+ * ThemeProvider component
  *
- * Context provider that manages global theme state and persistence.
- * Handles theme initialization from localStorage and synchronizes
- * theme changes across the application.
- *
- * Responsibilities:
- * - Initialize theme from localStorage (lazy initialization)
- * - Provide theme value and updater to all child components
- * - Persist theme changes to localStorage
- * - Update document body className for CSS theme application
- *
- * Theme synchronization points:
- * 1. Inline script in RootLayout (prevents FOUC before hydration)
- * 2. ThemeProvider initialization (after hydration)
- * 3. changeTheme function (user-triggered updates)
- *
- * @component
- * @param {Object} props - Component props
- * @param {React.ReactNode} props.children - Child components that can access theme context
- * @returns {JSX.Element} Theme context provider wrapping children
- *
- * @example
- * // Wrap application in RootLayout
- * <ThemeProvider>
- *   <Header />
- *   <main>{children}</main>
- *   <Footer />
- * </ThemeProvider>
- *
- * @example
- * // Access theme in child components
- * const { theme, changeTheme } = useContext(ThemeContext);
- *
- * @see RootLayout - Contains inline script for FOUC prevention
- * @see ThemeContext - Context definition and type information
+ * Provides the current theme and a function to change it
+ * through React Context API. It ensures:
+ *  - Synchronization between React state and localStorage
+ *  - Immediate DOM update via document.body.className
+ *  - Persistent theme across browser sessions
  */
-export const ThemeProvider = ({ children }: {children: React.ReactNode}) => {
-    /**
-     * Current theme state.
-     *
-     * Initialized using lazy initialization pattern (function parameter)
-     * instead of useEffect. This improves performance by:
-     * - Reading localStorage only once (not on every render)
-     * - Avoiding flash of wrong theme during initial render
-     * - Eliminating unnecessary re-render from useEffect
-     *
-     * Note: The inline script in RootLayout prevents FOUC before this
-     * component hydrates, so this initialization is purely for React state.
-     *
-     * @type {string}
-     */
+export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
+
+    // Initialize theme state with persisted or default value
     const [theme, setTheme] = useState(getInitialTheme);
 
     /**
-     * Updates theme and persists the change.
-     *
-     * Performs three actions:
-     * 1. Updates React state (triggers re-render of consuming components)
-     * 2. Persists to localStorage (survives page reloads)
-     * 3. Updates body className (applies CSS theme immediately)
-     *
-     * The body className update is redundant with the inline script
-     * but ensures consistency if changeTheme is called after hydration.
-     *
-     * @function
-     * @param {string} newTheme - New theme value ('light-mode' or 'dark-mode')
-     * @returns {void}
-     *
-     * @example
-     * changeTheme('dark-mode') // Switches to dark mode
+     * Updates the theme:
+     *  - Changes local React state
+     *  - Persists the new theme in localStorage
+     *  - Applies the theme class to <body> for instant visual update
      */
     const changeTheme = (newTheme: string) => {
-        // Update React state
         setTheme(newTheme);
-
-        // Persist to localStorage for future sessions
         localStorage.setItem("theme", newTheme);
 
-        // Update body class for immediate CSS effect
+        // Guard against SSR: document is available only in the browser
         if (typeof document !== 'undefined') {
             document.body.className = newTheme;
         }
     };
 
+    // Provide theme context to all child components
     return (
-        <ThemeContext.Provider value={{theme, changeTheme}}>
+        <ThemeContext.Provider value={{ theme, changeTheme }}>
             {children}
         </ThemeContext.Provider>
     );

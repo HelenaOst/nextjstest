@@ -3,70 +3,75 @@ import MoviesList from "@/components/MoviesList/MoviesList";
 import { getTrendingMovies, getMovies, getMoviesByGenre, searchMovie, getGenres } from "@/services/api.service";
 import GenresList from "@/components/GenresList/GenresList";
 
+
+// -----------------------------
+// Home Page (Server Component)
+// -----------------------------
+
 /**
- * Home Page Component
+ * Main home page of the application.
  *
- * Main landing page that displays trending movies in a slider, genre filters,
- * and a paginated list of movies. Supports three data-fetching modes:
- * - Search: When user provides a search query (minimum 3 characters)
- * - Genre filter: When user selects a specific genre
- * - Default: Shows all movies when no filters are applied
+ * Handles multiple modes:
+ *  - Default (discover movies)
+ *  - Genre filter
+ *  - Search results
+ *
+ * Uses async server component pattern introduced in Next.js 15+
+ * with `searchParams` resolved as a Promise.
  */
 export default async function Home({
-                                       searchParams
+                                       searchParams,
                                    }: {
-    searchParams: Promise<{ page?: string; search?: string; genre?: string }>
+    searchParams: Promise<{ page?: string; search?: string; genre?: string }>;
 }) {
-    // Await and destructure searchParams (Next.js 15+ async pattern)
+    // Await and destructure query parameters
     const { page, search, genre } = await searchParams;
 
-    // Parse and normalize URL parameters with fallback values
+    // Normalize URL params with fallback values
     const currentPage = Number(page) || 1;
     const searchQuery = search || '';
     const genreId = genre || '';
 
-    /**
-     * Fetch all required data in parallel for optimal performance.
-     * Uses Promise.all to execute requests simultaneously rather than sequentially.
-     *
-     * Data fetched:
-     * 1. Trending movies (for slider display)
-     * 2. Main movies list (conditional based on active filter)
-     * 3. Available genres (for filter UI)
-     */
+    // -----------------------------
+    // Data fetching
+    // -----------------------------
+    // Execute all requests in parallel for performance
     const [trendingMovies, moviesResponse, genres] = await Promise.all([
         getTrendingMovies(),
         (async () => {
-            // Determine which API endpoint to call based on active filters
+            // Select endpoint dynamically based on active filters
             if (searchQuery && searchQuery.length >= 3) {
-                // Search mode: requires minimum 3 characters to prevent excessive API calls
+                // Search mode: only trigger when query has ≥3 chars
                 return await searchMovie(searchQuery, currentPage);
             } else if (genreId) {
-                // Genre filter mode: fetch movies belonging to selected genre
+                // Genre filter mode
                 return await getMoviesByGenre(genreId, currentPage);
             } else {
-                // Default mode: fetch all movies without filters
+                // Default mode (no filters)
                 return await getMovies(currentPage);
             }
         })(),
-        getGenres()
+        getGenres(),
     ]);
 
-    // Extract first 6 trending movies for slider display
+    // Take first 6 trending movies for hero slider
     const sliderMovies = trendingMovies.results?.slice(0, 6) || [];
 
+    // -----------------------------
+    // Render
+    // -----------------------------
     return (
         <div>
             {/* Hero slider with trending movies */}
             <MoviesSlider initialMovies={sliderMovies} />
 
-            {/* Genre filter chips/buttons */}
+            {/* Genre filter list */}
             <GenresList genres={genres} selectedGenreId={genreId} />
 
-            {/* Main movies grid with pagination */}
+            {/* Movies grid with pagination */}
             <MoviesList
                 movies={moviesResponse.results}
-                totalPages={Math.min(moviesResponse.total_pages, 500)} // API limit: max 500 pages
+                totalPages={Math.min(moviesResponse.total_pages, 500)} // TMDB API hard limit
                 totalResults={moviesResponse.total_results}
                 currentFilter={searchQuery ? 'search' : genreId ? 'genre' : 'all'}
                 filterValue={searchQuery || genreId}
@@ -77,10 +82,13 @@ export default async function Home({
     );
 }
 
+
+// -----------------------------
+// Incremental Static Regeneration
+// -----------------------------
+
 /**
- * Incremental Static Regeneration (ISR) configuration.
- *
- * Revalidates the page every 300 seconds (5 minutes) to keep content fresh
- * while maintaining the performance benefits of static generation.
+ * Revalidate home page every 5 minutes (300 seconds)
+ * to keep content relatively fresh without rebuilding on each request.
  */
 export const revalidate = 300;
