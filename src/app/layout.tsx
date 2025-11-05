@@ -2,7 +2,6 @@ import type {Metadata} from "next";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import {Footer} from "@/components/Footer/Footer";
-import ClientLayout from "@/app/ClientLayout";
 import {ThemeProvider} from "@/context/ThemeProvider";
 
 /**
@@ -78,7 +77,7 @@ export default function RootLayout({
 
             {/* Main content area with client-side layout wrapper */}
             <main className="main-content">
-                <ClientLayout>{children}</ClientLayout>
+                {children}
             </main>
 
             {/* Persistent footer */}
