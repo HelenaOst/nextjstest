@@ -12,25 +12,6 @@ import {notFound} from "next/navigation";
  * - Fetches movie details and trailers in parallel using Promise.all
  * - Filters trailers to find official YouTube trailer
  * - Handles errors gracefully by triggering Next.js 404 page
- *
- * @component
- * @async
- * @param {Object} props - Component props
- * @param {Promise<Object>} props.params - Dynamic route parameters (Next.js 15+ async params)
- * @param {string} props.params.id - Movie ID from URL path (e.g., /movie/[id])
- * @returns {Promise<JSX.Element>} Rendered movie details page
- * @throws {Error} Triggers Next.js notFound() on fetch failure or invalid movie ID
- *
- * @example
- * // Route: /movie/550 (Fight Club)
- * // Automatically receives params.id = "550"
- * <MovieInfoPage params={Promise.resolve({ id: "550" })} />
- *
- * @remarks
- * - Server component (no 'use client') - renders on server for SEO
- * - Uses Next.js notFound() for automatic 404 error pages
- * - Parallel data fetching optimizes load time
- * - Filters for YouTube trailers specifically to ensure compatibility
  */
 const MovieInfoPage = async ({params}:{params: Promise<{id: string}>}) => {
     // Await and extract movie ID from dynamic route parameters
@@ -43,8 +24,6 @@ const MovieInfoPage = async ({params}:{params: Promise<{id: string}>}) => {
          * Fetches:
          * 1. Movie details (title, overview, rating, release date, etc.)
          * 2. Available trailers (videos) for the movie
-         *
-         * @type {[MovieDetails, TrailersResponse]}
          */
         const [movie, trailerData] = await Promise.all([
             getMovieDetails(id),
@@ -57,8 +36,6 @@ const MovieInfoPage = async ({params}:{params: Promise<{id: string}>}) => {
          * Filtering criteria:
          * - Platform: YouTube (most widely supported)
          * - Type: Trailer (not teaser, clip, featurette, etc.)
-         *
-         * @type {Trailer | undefined}
          */
         const youtubeTrailer = trailerData?.results.find(
             v => v.site === 'YouTube' && v.type === 'Trailer'

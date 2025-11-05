@@ -7,9 +7,10 @@ import {ITrailersListResponse} from "@/models/ITrailersListResponse";
 
 
 const API_KEY = process.env.TMDB_API_KEY;
-if (process.env.NODE_ENV === 'development') {
-    console.log('TMDB API Key (Debug):', API_KEY ? 'Loaded' : 'NOT Loaded');
-    console.log('Full ENV object (Debug):', process.env); // Увага: покаже всі змінні!
+if (process.env.NODE_ENV === 'development' && !API_KEY) {
+    console.error(
+        '❌ TMDB API Key is missing!\n'
+    );
 }
 
 // -----------------------------

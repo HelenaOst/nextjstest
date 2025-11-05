@@ -169,7 +169,7 @@ const SearchBar = () => {
                         title="Search"
                         aria-label="Submit search"
                     >
-                        🔍
+                        🔎︎
                     </button>
                 </div>
 
