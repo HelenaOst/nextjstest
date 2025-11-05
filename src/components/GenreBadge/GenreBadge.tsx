@@ -1,51 +1,53 @@
 'use client'
 
 import "./GenreBadge.css";
-import {useRouter, useSearchParams} from "next/navigation";
-
-
-// GenreBadge Component Props
-interface IGenreBadgeProps {
-    genre: {
-        id: number;
-        name: string;
-    };
-    onClick?: (genreId: number) => void;
-    isClickable?: boolean;
-}
+import { useRouter, useSearchParams } from "next/navigation";
 
 /**
- * Genre Badge Component
+ * GenreBadge Component
  *
- * Responsibilities:
- * An interactive button that represents a movie genre. Can be used as a filter
- * to navigate to movies of a specific genre, or as a display-only badge.
+ * Displays a small interactive badge representing a movie genre.
+ * Can be used both as:
+ *  - A clickable filter (navigates or updates URL query)
+ *  - A static label (when `isClickable` is false)
  *
- * Behavior modes:
- * 1. Custom handler: If onClick prop is provided, executes custom logic
- * 2. Default navigation: Updates URL query params to filter by genre
- * 3. Display-only: When isClickable=false, renders as non-interactive badge
- *
- * URL parameter handling (default mode):
- * - Sets 'genre' param to selected genre ID
- * - Resets 'page' to 1 (avoid empty results from pagination)
- * - Clears 'search' param (genre filter takes precedence)
+ * Features:
+ *  - Integrates with Next.js routing to apply genre-based filtering.
+ *  - Supports custom click handler via props.
+ *  - Provides accessible labels and visual states.
  */
+
+// Component props definition
+interface IGenreBadgeProps {
+    genre: {
+        id: number;    // Unique genre identifier
+        name: string;  // Genre display name (e.g. "Action", "Comedy")
+    };
+    onClick?: (genreId: number) => void;  // Optional external click handler
+    isClickable?: boolean;                // Enables or disables click behavior
+}
+
 export const GenreBadge = ({
                                genre,
                                onClick,
                                isClickable = true
                            }: IGenreBadgeProps) => {
+
     const router = useRouter();
     const searchParams = useSearchParams();
 
     /**
-     * Handles genre badge click event.
+     * Handles user click on the badge.
      *
-     * Decision flow:
-     * 1. If not clickable, do nothing
-     * 2. If custom onClick provided, execute it
-     * 3. Otherwise, update URL params and navigate
+     * Behavior:
+     *  - If the badge is not clickable → exit immediately.
+     *  - If a custom onClick handler is provided → execute it.
+     *  - Otherwise → update query parameters and navigate using Next.js router.
+     *
+     * Query logic:
+     *  - Sets the "genre" parameter to the clicked genre.
+     *  - Resets pagination to page 1.
+     *  - Removes the "search" parameter (filters are mutually exclusive).
      */
     const handleClick = () => {
         if (!isClickable) return;
@@ -54,24 +56,35 @@ export const GenreBadge = ({
             // Execute custom click handler if provided
             onClick(genre.id);
         } else {
-            // Default behavior: Update URL query parameters
+            // Default behavior: update router query params
             const params = new URLSearchParams(searchParams.toString());
 
-            // Set genre filter
+            // Apply genre filter
             params.set('genre', genre.id.toString());
 
-            // Reset to first page (avoid showing page 5 of a genre with only 2 pages)
+            // Reset pagination to avoid out-of-range pages
             params.set('page', '1');
 
-            // Clear search query when genre is selected (mutually exclusive filters)
+            // Remove search filter (genres and search cannot be active simultaneously)
             params.delete('search');
 
-            // Navigate to home page with updated query parameters
+            // Navigate to homepage with updated query
             router.push(`/?${params.toString()}`);
         }
     };
 
     return (
+        /**
+         * Genre badge button.
+         *
+         * Visual states:
+         *  - Default: standard badge style.
+         *  - Clickable: adds hover/active effects via CSS.
+         *
+         * Accessibility:
+         *  - ARIA label improves screen reader navigation.
+         *  - Disabled state when interaction is not allowed.
+         */
         <button
             type="button"
             className={`genre-badge ${isClickable ? "genre-badge--clickable" : ""}`}

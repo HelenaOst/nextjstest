@@ -1,41 +1,33 @@
 'use client'
 
 import "./MovieInfo.css";
-import {PosterPreview} from "@/components/PosterPreview/PosterPreview";
-import {StarsRating} from "@/components/StarsRating/StarsRating";
-import {GenreBadge} from "@/components/GenreBadge/GenreBadge";
-import {useRouter} from "next/navigation";
-import {IMovieDetails} from "@/models/IMovieDetails";
-import {ITrailer} from "@/models/ITrailersListResponse";
+import { PosterPreview } from "@/components/PosterPreview/PosterPreview";
+import { StarsRating } from "@/components/StarsRating/StarsRating";
+import { GenreBadge } from "@/components/GenreBadge/GenreBadge";
+import { useRouter } from "next/navigation";
+import { IMovieDetails } from "@/models/IMovieDetails";
+import { ITrailer } from "@/models/ITrailersListResponse";
 
-// MovieInfo Component Props
 interface IMovieInfoProps {
+    /** Full movie details object */
     movie: IMovieDetails;
+    /** Optional trailer data (usually the first official trailer from YouTube) */
     trailer?: ITrailer;
 }
 
 /**
- * Movie Information Component
+ * MovieInfo Component
  *
- * Detailed view displaying comprehensive information about a single movie.
- * Renders a two-column layout with poster on the left and details on the right.
- *
- * Display sections:
- * - Movie poster with back navigation button
- * - Title, tagline, and rating
- * - Metadata (release year, duration, country)
- * - Genre badges (clickable filters)
- * - Synopsis/overview
- * - Embedded YouTube trailer (if available)
+ * Displays detailed information about a selected movie,
+ * including poster, metadata, genres, overview, and trailer video.
+ * Provides navigation controls and clickable genres for filtering.
  */
-export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
+export const MovieInfo = ({ movie, trailer }: IMovieInfoProps) => {
     const router = useRouter();
 
     /**
-     * Handles genre badge click event.
-     *
-     * Navigates to homepage with the selected genre filter applied.
-     * Resets pagination to page 1 to ensure results are available.
+     * Navigate to the movie list page filtered by a specific genre.
+     * Triggered when the user clicks a genre badge.
      */
     const handleGenreClick = (genreId: number) => {
         router.push(`/?genre=${genreId}&page=1`);
@@ -43,10 +35,10 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
 
     return (
         <div className="movie-detail-container">
-            {/*
-              Left column: Movie poster and navigation.
-              Displays high-resolution poster with back button.
-            */}
+            {/**
+             * Left-side poster section.
+             * Includes main poster image and a "Go back" action.
+             */}
             <div className="movie-poster">
                 <PosterPreview
                     posterPath={movie.poster_path}
@@ -55,49 +47,47 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
                     className="movie-detail__poster"
                 />
 
-                {/* Back navigation to previous page */}
+                {/** Navigation controls (only "Go back" button for now) */}
                 <div className="actions">
                     <button onClick={() => router.push('/')}>← Go back</button>
                 </div>
             </div>
 
-            {/*
-              Right column: Detailed movie information.
-              Contains all metadata, descriptions, and media.
-            */}
+            {/**
+             * Right-side content section containing detailed movie info.
+             */}
             <div className="movie-info">
-                {/* Movie title */}
+                {/** Movie title */}
                 <h1>{movie.title}</h1>
 
-                {/* Optional tagline (marketing slogan) */}
+                {/** Optional tagline (short slogan shown below title) */}
                 {movie.tagline && <p className="tagline">{movie.tagline}</p>}
 
-                {/* Star rating with vote count */}
+                {/** Rating block with stars and total vote count */}
                 <StarsRating
                     rating={movie.vote_average}
                     voteCount={movie.vote_count}
                 />
 
-                {/*
-                  Metadata section: Release year, runtime, country.
-                  Uses emoji icons for visual clarity.
-                */}
+                {/**
+                 * Movie metadata section:
+                 * release year, runtime, and main production country.
+                 */}
                 <div className="movie-meta">
-                    {/* Release year with fallback handling */}
+                    {/** Release year with fallback for missing or invalid date */}
                     <div className="movie-meta-item">
                         <span className="movie-meta-icon">📅</span>
                         <span>
                             Release year:
                             <span className="movie-meta-text">
                                 {movie.release_date
-                                    ? new Date(movie.release_date).getFullYear() || 'N/A' // Handle invalid dates
-                                    : 'N/A'
-                                }
+                                    ? new Date(movie.release_date).getFullYear() || 'N/A'
+                                    : 'N/A'}
                             </span>
                         </span>
                     </div>
 
-                    {/* Runtime converted to hours and minutes */}
+                    {/** Runtime formatted as hours and minutes */}
                     <div className="movie-meta-item">
                         <span className="movie-meta-icon">⏱️</span>
                         <span>
@@ -108,7 +98,7 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
                         </span>
                     </div>
 
-                    {/* Primary production country */}
+                    {/** First production country listed (if available) */}
                     <div className="movie-meta-item">
                         <span className="movie-meta-icon">🌍</span>
                         <span>
@@ -120,11 +110,12 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
                     </div>
                 </div>
 
-                {/*
-                  Genre badges: Clickable chips that filter movies by genre.
-                */}
+                {/**
+                 * Genre section: renders clickable badges
+                 * that navigate to filtered movie lists by genre.
+                 */}
                 <div className="genres">
-                    {movie.genres.map(genre => (
+                    {movie.genres.map((genre) => (
                         <GenreBadge
                             key={genre.id}
                             genre={genre}
@@ -134,16 +125,17 @@ export const MovieInfo = ({movie, trailer}: IMovieInfoProps) => {
                     ))}
                 </div>
 
-                {/* Movie synopsis/description */}
+                {/** Movie plot summary / description */}
                 <div className="overview">
                     <h3>Overview</h3>
                     <p>{movie.overview}</p>
                 </div>
 
-                {/*
-                  Trailer section: Embedded YouTube video player.
-                  Shows fallback message if no trailer is available.
-                */}
+                {/**
+                 * Trailer section.
+                 * Embeds a YouTube player if the trailer is available,
+                 * otherwise displays a fallback message.
+                 */}
                 <div className="trailer-section">
                     <h3>🎬 Trailer</h3>
                     {trailer ? (

@@ -1,87 +1,65 @@
 'use client'
 
-import {useRef, useState} from "react";
-import {User} from "lucide-react";
+import { useRef, useState } from "react";
+import { User } from "lucide-react";
 import "./UserInfo.css";
 import Link from "next/link";
 
 /**
- * User Info Component
+ * UserInfo component
+ * ------------------
+ * A client-side component that displays a user icon with a hover-activated dropdown menu.
  *
- * Displays user profile button with a hover-activated dropdown menu.
- * Provides navigation links for user-related actions (profile, settings, logout).
- *
- * Features:
- * - Hover-triggered dropdown menu
- * - Delayed closing (300ms) for better UX
- * - User icon with username display
- * - Smooth open/close animations (via CSS)
- * - Prevents accidental menu closure during mouse movement
- *
- * Menu behavior:
- * - Opens immediately on hover (no delay)
- * - Stays open while mouse is over button or menu
- * - Closes after 300ms delay when mouse leaves entire area
- * - Delay allows users to move cursor between button and menu without closing
+ * The menu appears when the user hovers over the button and disappears with a small delay
+ * when the mouse leaves the area. This prevents the menu from flickering when moving
+ * between the button and the dropdown.
  */
 function UserInfo() {
     /**
-     * Controls dropdown menu visibility.
+     * State that controls whether the user dropdown menu is visible.
      */
     const [isOpen, setIsOpen] = useState(false);
 
     /**
-     * Reference to the delayed close timeout.
-     *
-     * Stores the timer ID to allow cancellation if user re-enters
-     * the menu area before the delay completes. Prevents jarring
-     * close-reopen behavior during rapid mouse movements.
+     * A ref to store a timeout ID used to delay menu closing.
+     * Helps to provide a smoother UX by avoiding abrupt hide/show transitions.
      */
     const timeoutRef = useRef<number | null>(null);
 
     /**
-     * Handles mouse entering the user menu area.
-     *
-     * Opens the dropdown menu immediately and cancels any pending
-     * close timer to prevent the menu from closing if the user
-     * quickly moves their cursor back.
+     * Event handler for when the mouse enters the button or menu area.
+     * Cancels any existing close timeout and ensures the menu stays open.
      */
     const handleMouseEnter = () => {
-        // Cancel pending close timeout if user re-enters quickly
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
-
-        // Open menu immediately (no delay on open for better responsiveness)
         setIsOpen(true);
     };
 
     /**
-     * Handles mouse leaving the user menu area.
-     *
-     * Starts a 300ms delay before closing the menu. This delay prevents
-     * accidental closure when users move their cursor between the button
-     * and dropdown menu items.
-     *
-     * The delay is user-friendly because:
-     * - Allows natural mouse movement patterns
-     * - Prevents frustration from menu disappearing too quickly
-     * - Common UX pattern in desktop applications
+     * Event handler for when the mouse leaves the button or menu area.
+     * Starts a short timeout to close the menu after 300ms,
+     * allowing time for smooth hover transitions.
      */
     const handleMouseLeave = () => {
-        // Schedule menu closure after 300ms delay
         timeoutRef.current = window.setTimeout(() => {
             setIsOpen(false);
         }, 300);
     };
 
     return (
+        /**
+         * Main container that wraps the user button and dropdown.
+         * Mouse events on this wrapper handle menu visibility logic.
+         */
         <div
             className="user-menu"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
             {/*
-              User button: Displays user icon and username.
-              Acts as the trigger for the dropdown menu.
+                Button that displays the user icon and name.
+                Acts as the trigger for the dropdown menu.
+                ARIA attributes improve accessibility.
             */}
             <button
                 className="user-button"
@@ -94,8 +72,8 @@ function UserInfo() {
             </button>
 
             {/*
-              Dropdown menu: Contains user-related navigation links.
-              Only rendered when isOpen is true for better performance.
+                Conditional rendering: the dropdown menu is shown only when isOpen === true.
+                Contains navigation links related to the user account.
             */}
             {isOpen && (
                 <div
@@ -104,21 +82,21 @@ function UserInfo() {
                     aria-label="User menu options"
                 >
                     <Link
-                        href='#'
+                        href="#"
                         className="menu-item"
                         role="menuitem"
                     >
                         Profile
                     </Link>
                     <Link
-                        href='#'
+                        href="#"
                         className="menu-item"
                         role="menuitem"
                     >
                         Settings
                     </Link>
                     <Link
-                        href='#'
+                        href="#"
                         className="menu-item"
                         role="menuitem"
                     >

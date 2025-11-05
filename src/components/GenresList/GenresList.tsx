@@ -1,39 +1,39 @@
 'use client'
 
-import type {IGenre} from "@/models/IGenre";
+import type { IGenre } from "@/models/IGenre";
 import './GenresList.css';
-import {useRouter, useSearchParams} from "next/navigation";
-
-// GenresList Component Props
-interface IGenrePanelProps {
-    genres: IGenre[];
-    selectedGenreId: string;
-}
+import { useRouter, useSearchParams } from "next/navigation";
 
 /**
- * Genres List Component
+ * GenresList Component
  *
- * A horizontal scrollable panel displaying genre filter chips. Allows users
- * to filter movies by genre or view all movies. Provides visual feedback
- * for the currently selected genre.
+ * Displays a horizontally scrollable list of movie genres.
+ * Allows users to filter movies by genre, clear filters, or show all movies.
  *
  * Features:
- * - "All Movies" button to clear genre filter
- * - Toggle behavior: clicking active genre deselects it
- * - Auto-reset to page 1 when changing genres
- * - Clears search query when genre is selected (mutually exclusive filters)
- * - Dynamic styling for long genre names
+ *  - Integrates with Next.js router and query params for dynamic filtering.
+ *  - Automatically highlights the selected genre.
+ *  - Provides accessible buttons (ARIA support).
+ *  - Handles mutually exclusive filters (genre vs. search).
  */
-export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) {
+
+// Props definition for GenresList component
+interface IGenrePanelProps {
+    genres: IGenre[];           // Array of available genres from API or state
+    selectedGenreId: string;    // Currently active genre ID from URL query
+}
+
+export default function GenresList({ genres, selectedGenreId }: IGenrePanelProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
 
     /**
-     * Handles genre chip click event.
+     * Handles user click on a specific genre chip.
+     * Updates the URL query parameters to reflect the selected genre.
      *
      * Behavior:
-     * - If clicking the currently selected genre: deselects it (toggle off)
-     * - If clicking a different genre: selects it and updates URL
+     *  - If the clicked genre is already active → deselect it (toggle off).
+     *  - Otherwise → set new genre, clear search, reset pagination to page 1.
      */
     const handleGenreClick = (genreId: string) => {
         const params = new URLSearchParams(searchParams.toString());
@@ -44,19 +44,21 @@ export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) 
         } else {
             // Select new genre
             params.set("genre", genreId);
-            // Clear search (mutually exclusive filters)
+
+            // Clear search term (genres and search are mutually exclusive)
             params.delete("search");
-            // Reset pagination
+
+            // Reset pagination when filter changes
             params.set("page", "1");
         }
 
+        // Push updated query parameters to the router
         router.push(`/?${params.toString()}`);
     };
 
     /**
-     * Handles "All Movies" button click.
-     * Clears all filters (genre and search) to show unfiltered movie list.
-     * Preserves pagination if user was browsing all movies.
+     * Handles the "All Movies" button click.
+     * Clears genre and search filters, showing the complete movie list.
      */
     const handleAllClick = () => {
         const params = new URLSearchParams(searchParams.toString());
@@ -66,16 +68,13 @@ export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) 
     };
 
     /**
-     * Generates dynamic CSS class names for genre chips.
-     *
-     * Applies conditional classes based on:
-     * - Selection state: 'genre-chip-active' if genre is selected
-     * - Name length: 'genre-chip-long' for names exceeding 12 characters
+     * Returns dynamic class names for a genre chip button.
+     * Adds visual indicators for active state and adjusts layout for long names.
      */
     const getGenreClassName = (genreName: string, genreId: string) => {
         const baseClass = `genre-chip ${selectedGenreId === genreId ? 'genre-chip-active' : ''}`;
 
-        // Apply special styling for long genre names to prevent overflow
+        // Apply special class for long genre names to prevent overflow
         if (genreName.length > 12) {
             return `${baseClass} genre-chip-long`;
         }
@@ -84,22 +83,26 @@ export default function GenresList({genres, selectedGenreId}: IGenrePanelProps) 
     };
 
     return (
+        /**
+         * Wrapper for horizontally scrollable genre list.
+         * Contains a set of buttons (chips) for each genre.
+         * Includes the "All Movies" option to reset filters.
+         */
         <div className="genres-panel">
             <div className="genres-scroll-container">
                 <div className="genres-list">
-                    {/* "All Movies" button - always first, shows unfiltered list */}
+
+                    {/* "All Movies" button - resets filters and shows all results */}
                     <button
                         onClick={handleAllClick}
-                        className={`genre-chip genre-chip-all ${
-                            !selectedGenreId ? 'genre-chip-active' : ''
-                        }`}
+                        className={`genre-chip genre-chip-all ${!selectedGenreId ? 'genre-chip-active' : ''}`}
                         aria-pressed={!selectedGenreId}
                         aria-label="Show all movies"
                     >
                         All Movies
                     </button>
 
-                    {/* Genre filter chips with automatic wrapping */}
+                    {/* Dynamically render genre chips from provided genre list */}
                     {genres.map((genre) => (
                         <button
                             key={genre.id}

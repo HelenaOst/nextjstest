@@ -1,65 +1,38 @@
 'use client'
-import {useState} from "react";
+
+import { useState } from "react";
 import "./SearchBar.css";
-import {useRouter, useSearchParams} from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 /**
- * Search Bar Component
+ * SearchBar component
+ * -------------------
+ * A client-side search bar that integrates with Next.js routing.
  *
- * Interactive search input for finding movies by title. Provides real-time
- * validation feedback and enforces a minimum character requirement to prevent
- * excessive API calls and poor results.
- *
- * Features:
- * - Minimum 3-character validation before search
- * - Real-time character count feedback
- * - Clear button to reset search
- * - Submit on Enter key or button click
- * - Automatic input clearing after successful search
- * - URL parameter management (preserves or clears appropriately)
- * - Disabled state for invalid searches
- *
- * Search behavior:
- * - Requires minimum 3 characters (prevents API spam)
- * - Trims whitespace before submission
- * - Clears genre filter when searching (mutually exclusive)
- * - Resets to page 1 on new search
- * - Clears input field after submission
+ * - Supports live input validation (minimum 3 characters).
+ * - Updates the URL search parameters dynamically via `useRouter`.
+ * - Allows clearing the input and resetting the query state.
+ * - Provides accessible controls and visual feedback.
  */
 const SearchBar = () => {
+    /** Next.js navigation hooks for managing URL parameters and routing */
     const router = useRouter();
     const searchParams = useSearchParams();
 
-    /**
-     * Local controlled input state.
-     *
-     * Maintains the search query value independently from URL to allow
-     * real-time validation without triggering navigation on each keystroke.
-     */
+    /** Local state for managing the user’s current search input */
     const [localSearchInput, setLocalSearchInput] = useState('');
 
     /**
-     * Updates local input state on user typing.
+     * Updates local search input when the user types in the field.
+     * @param value - The new value entered by the user.
      */
     const handleInputChange = (value: string) => {
         setLocalSearchInput(value);
     };
 
     /**
-     * Handles search form submission.
-     *
-     * Validates minimum character requirement (3 chars), trims whitespace,
-     * and navigates to search results page. Clears all URL parameters except
-     * the new search query to provide a fresh search context.
-     *
-     * Validation rules:
-     * - Minimum 3 characters after trimming
-     * - Whitespace is removed before validation
-     *
-     * URL handling:
-     * - Creates fresh URL with only 'search' parameter
-     * - Removes genre filter (mutually exclusive)
-     * - Resets pagination (implied by fresh params)
+     * Handles form submission or manual search button click.
+     * Trims whitespace, validates input length, and updates the URL query string.
      */
     const handleSearch = (e?: React.FormEvent) => {
         if (e) e.preventDefault();
@@ -68,33 +41,30 @@ const SearchBar = () => {
 
         // Validate minimum character requirement
         if (trimmedValue.length >= 3) {
-            // Create fresh URL parameters (clears genre and pagination)
+            // Create a new query string (clears genre and pagination filters)
             const params = new URLSearchParams();
             params.set('search', trimmedValue);
 
+            // Push the new search query to the router
             router.push(`/?${params.toString()}`);
 
-            // Clear input after successful submission
+            // Reset input after submission for cleaner UX
             setLocalSearchInput('');
         }
     };
 
     /**
-     * Clears the search input and removes search from URL.
-     *
-     * Preserves other URL parameters (like genre) if they exist,
-     * allowing users to return to their previous filter state.
+     * Clears the current search input and removes related query parameters.
+     * Resets pagination and returns the user to the default or previous filtered state.
      */
     const handleClearSearch = () => {
-        // Clear local input
         setLocalSearchInput('');
 
-        // Remove search and pagination from URL
         const params = new URLSearchParams(searchParams);
         params.delete('search');
         params.delete('page'); // Reset pagination when clearing search
 
-        // Navigate to cleaned URL or homepage
+        // Navigate to a clean URL or homepage if all params were removed
         if (params.toString()) {
             router.push(`/?${params.toString()}`);
         } else {
@@ -103,10 +73,8 @@ const SearchBar = () => {
     };
 
     /**
-     * Handles Enter key submission in input field.
-     *
-     * Provides keyboard shortcut for search submission as an
-     * alternative to clicking the search button.
+     * Enables submitting the search by pressing the Enter key.
+     * Improves accessibility and UX for keyboard users.
      */
     const handleKeyDown = (e: React.KeyboardEvent) => {
         if (e.key === 'Enter') {
@@ -114,23 +82,22 @@ const SearchBar = () => {
         }
     };
 
-    /**
-     * Number of characters remaining to meet minimum requirement.
-     * Used for user feedback in hint message.
-     */
+    /** Remaining characters required before search becomes active */
     const charsNeeded = 3 - localSearchInput.length;
 
-    /**
-     * Whether search can be submitted (meets minimum length).
-     * Used to enable/disable submit button.
-     */
+    /** Determines if the search can be performed */
     const canSearch = localSearchInput.trim().length >= 3;
 
     return (
+        /**
+         * Main container for the search form.
+         * Handles layout, input field, buttons, and hint display.
+         */
         <div className="search-bar">
             <form onSubmit={handleSearch} className="search-form">
                 <div className="search-input-container">
-                    {/* Search input field */}
+
+                    {/** Text input field for user search query */}
                     <input
                         type="text"
                         value={localSearchInput}
@@ -141,10 +108,7 @@ const SearchBar = () => {
                         aria-label="Search movies"
                     />
 
-                    {/*
-                      Clear button: Removes search query and resets input.
-                      Only visible when input has content.
-                    */}
+                    {/** Clear (×) button appears only when input is not empty */}
                     {localSearchInput && (
                         <button
                             type="button"
@@ -157,10 +121,7 @@ const SearchBar = () => {
                         </button>
                     )}
 
-                    {/*
-                      Submit button: Triggers search when validation passes.
-                      Disabled when input is below minimum character requirement.
-                    */}
+                    {/** Search submit button (disabled until input meets 3-character requirement) */}
                     <button
                         type="submit"
                         onClick={handleSearch}
@@ -173,10 +134,7 @@ const SearchBar = () => {
                     </button>
                 </div>
 
-                {/*
-                  Character count hint: Provides real-time feedback.
-                  Only shown when user has started typing but hasn't met minimum.
-                */}
+                {/** Displays a live hint when user input is too short for a valid search */}
                 <div className="search-hint">
                     {localSearchInput.length > 0 && localSearchInput.length < 3 && (
                         <small>

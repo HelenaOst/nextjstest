@@ -1,65 +1,74 @@
 import "./StarsRating.css";
 
-// StarsRating Component Props
+/**
+ * StarsRating component
+ * ---------------------
+ * A reusable visual component that displays a star-based rating system.
+ *
+ * Converts a numeric rating (e.g., 0–10) into a 5-star visual scale.
+ * Optionally shows additional rating details, such as numeric score and total votes.
+ */
+
 interface IStarsRatingProps {
+    /** Numeric rating, typically from 0 to 10 */
     rating: number;
+
+    /** Number of total votes for this rating */
     voteCount: number;
+
+    /** Maximum number of stars to display (default: 5) */
     maxStars?: number;
+
+    /** Whether to display numeric rating and vote count (default: true) */
     showDetails?: boolean;
 }
 
-/**
- * Stars Rating Component
- *
- * Visual star-based rating display that converts TMDB's 10-point rating system
- * to a more familiar 5-star format. Shows filled stars based on rating value
- * and optionally displays numeric details.
- *
- * Rating conversion:
- * - TMDB rating (0-10) is divided by 2 to get 5-star equivalent
- * - Example: 7.5/10 becomes 3.75 stars (3 filled, 1 partial)
- * - Partial stars are handled by CSS (via decimal comparison)
- *
- * Features:
- * - Visual star representation (⭐ emoji)
- * - Automatic conversion from 10-point to 5-star scale
- * - Optional numeric details (rating/10 and vote count)
- * - Formatted vote count with locale-aware thousands separators
- * - Configurable number of stars (defaults to 5)
- */
 export const StarsRating = ({
                                 rating,
                                 voteCount,
                                 maxStars = 5,
                                 showDetails = true
                             }: IStarsRatingProps) => {
+
     /**
-     * Converts TMDB's 10-point rating to 5-star scale.
+     * Convert the 10-point rating scale to a 5-star scale.
+     * Example: 8.0 → 4 stars.
      */
-    const starRating = (rating / 2);
+    const starRating = rating / 2;
 
     return (
+        /**
+         * Root wrapper that holds both the visual stars and optional details.
+         */
         <div className="stars-rating">
-            {/*
-              Stars visualization: Renders star emojis based on rating.
-              Filled class is applied to stars below the starRating threshold.
-            */}
-            <div className="stars-container" aria-label={`Rating: ${rating} out of 10`}>
+
+            {/**
+             * Container for star icons.
+             * Uses an ARIA label to expose the exact rating value for screen readers.
+             */}
+            <div
+                className="stars-container"
+                aria-label={`Rating: ${rating} out of 10`}
+            >
+                {/**
+                 * Generate an array of stars dynamically.
+                 * Each star is filled if its index is less than the computed star rating.
+                 */}
                 {Array.from({ length: maxStars }, (_, i) => (
                     <span
                         key={i}
                         className={i < starRating ? 'star filled' : 'star'}
-                        aria-hidden="true" // Decorative, actual rating in parent aria-label
+                        aria-hidden="true" // Decorative: rating value is already announced via aria-label
                     >
                         ⭐
                     </span>
                 ))}
             </div>
 
-            {/*
-              Numeric rating details: Shows exact rating and vote count.
-              Vote count is formatted with locale-aware separators (e.g., 1,234).
-            */}
+            {/**
+             * Conditionally render rating details (e.g., "8.5/10 (12,345 votes)")
+             * This section is optional and controlled via `showDetails` prop.
+             */}
             {showDetails && (
                 <span className="rating-details">
                     {rating.toFixed(1)}/10 ({voteCount.toLocaleString()} votes)

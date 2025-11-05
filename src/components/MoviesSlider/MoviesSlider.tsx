@@ -1,83 +1,56 @@
 'use client'
 
 import './MoviesSlider.css'
-import {PosterPreview} from "@/components/PosterPreview/PosterPreview";
-import {IMovie} from "@/models/IMovie";
-import {useRouter} from "next/navigation";
-import {useState} from "react";
+import { PosterPreview } from "@/components/PosterPreview/PosterPreview";
+import { IMovie } from "@/models/IMovie";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
-// MoviesSlider Component Props
 interface IMoviesSliderProps {
+    /** Initial list of movies to display inside the slider */
     initialMovies: IMovie[];
 }
 
 /**
- * Movies Slider Component
+ * MoviesSlider Component
  *
- * A full-width carousel that showcases featured/trending movies.
- * Displays movie backdrops with overlaid information and navigation controls.
- *
- * Features:
- * - Infinite loop navigation (wraps from last to first and vice versa)
- * - Smooth CSS transitions between slides
- * - Large backdrop images for visual impact
- * - Overlay with movie title, overview, and CTA button
- * - Previous/Next navigation buttons
- *
- * Navigation behavior:
- * - Next: Advances to next slide, loops to first after last
- * - Previous: Goes to previous slide, loops to last after first
- * - Click "Open": Navigates to movie details page
+ * Displays a horizontal slider with movie backdrops, titles, and descriptions.
+ * Allows manual navigation through slides and redirection to the movie details page.
  */
-export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
+export const MoviesSlider = ({ initialMovies }: IMoviesSliderProps) => {
     const router = useRouter();
 
-    /**
-     * Current active slide index (0-based).
-     * Controls which movie is displayed in the viewport.
-     */
+    /** Index of the currently active slide */
     const [currentSlide, setCurrentSlide] = useState(0);
 
-    /**
-     * Total number of slides available.
-     * Used for loop/wrap calculations in navigation.
-     */
+    /** Total number of available slides (equal to the number of movies) */
     const totalSlides = initialMovies.length;
 
     /**
-     * Advances to the next slide.
-     *
-     * Implements infinite loop behavior: when reaching the last slide,
-     * wraps around to the first slide (index 0).
+     * Move to the next slide in the slider.
+     * When reaching the last slide, wraps back to the first one.
      */
     const nextSlide = () => {
         setCurrentSlide((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
     };
 
     /**
-     * Goes back to the previous slide.
-     *
-     * Implements infinite loop behavior: when at the first slide,
-     * wraps around to the last slide.
+     * Move to the previous slide in the slider.
+     * When at the first slide, wraps back to the last one.
      */
     const prevSlide = () => {
         setCurrentSlide((prev) => (prev <= 0 ? totalSlides - 1 : prev - 1));
     };
 
     /**
-     * Navigates to the detailed movie page.
-     *
-     * Triggered when user clicks the "Open" button on a slide.
-     * Uses Next.js router for client-side navigation.
+     * Handle navigation to the selected movie’s detail page.
+     * Invoked when the user clicks the “Open” button.
      */
     const handleOpenMovie = (movieID: number) => {
         router.push(`/movie/${movieID}`);
     };
 
-    /**
-     * Empty state: No movies provided.
-     * Displays a placeholder message instead of rendering an empty slider.
-     */
+    /** Render a placeholder if the movie list is empty */
     if (!initialMovies.length) {
         return <div className="slider-empty">No movies available</div>;
     }
@@ -85,11 +58,10 @@ export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
     return (
         <div className="slider-container">
             <div className="slider-wrapper">
-                {/*
-                  Slider track: Horizontal container for all slides.
-                  translateX moves the entire track left/right to show different slides.
-                  Each slide occupies 100% width, so -100% shows the next slide.
-                */}
+                {/**
+                 * Main slider track.
+                 * Translates horizontally depending on the current slide index.
+                 */}
                 <div
                     className="slider-track"
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -97,10 +69,11 @@ export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
                     {initialMovies.map((movie) => (
                         <div key={movie.id} className="slide">
                             <div className="slide-content">
-                                {/*
-                                  Movie backdrop image (wide format).
-                                  Uses 'original' size for maximum quality on hero display.
-                                */}
+
+                                {/**
+                                 * Movie backdrop image (wide horizontal format).
+                                 * Uses “original” TMDB size for best visual quality.
+                                 */}
                                 <PosterPreview
                                     posterPath={movie.backdrop_path}
                                     size="original"
@@ -108,10 +81,10 @@ export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
                                     className="slide-poster"
                                 />
 
-                                {/*
-                                  Information overlay: Darkened gradient with text.
-                                  Contains title, synopsis, and action button.
-                                */}
+                                {/**
+                                 * Text block overlay placed above the backdrop.
+                                 * Displays movie title, short description, and navigation button.
+                                 */}
                                 <div className="slide-info">
                                     <h3 className="slide-title">{movie.title}</h3>
                                     <p className="slide-overview">{movie.overview}</p>
@@ -128,14 +101,23 @@ export const MoviesSlider = ({initialMovies}: IMoviesSliderProps) => {
                 </div>
             </div>
 
-            {/*
-              Navigation controls: Previous/Next buttons.
-              Positioned absolutely on left/right edges of the slider.
-            */}
-            <button className="slider-btn prev" onClick={prevSlide} aria-label="Previous slide">
+            {/**
+             * Navigation buttons.
+             * Positioned on the sides of the slider for manual control.
+             */}
+            <button
+                className="slider-btn prev"
+                onClick={prevSlide}
+                aria-label="Previous slide"
+            >
                 ‹
             </button>
-            <button className="slider-btn next" onClick={nextSlide} aria-label="Next slide">
+
+            <button
+                className="slider-btn next"
+                onClick={nextSlide}
+                aria-label="Next slide"
+            >
                 ›
             </button>
         </div>

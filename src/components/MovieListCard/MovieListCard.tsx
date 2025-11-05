@@ -1,48 +1,46 @@
 'use client'
 
-import type {IMovie} from "@/models/IMovie";
+import type { IMovie } from "@/models/IMovie";
 import './MovieListCard.css';
-import {PosterPreview} from "@/components/PosterPreview/PosterPreview";
-import {ENDPOINTS} from "@/constants/apiUrls";
+import { PosterPreview } from "@/components/PosterPreview/PosterPreview";
+import { ENDPOINTS } from "@/constants/apiUrls";
 import Link from "next/link";
 
-// MovieListCard Component Props
 interface IMovieInfoProps {
+    /** Movie data object containing id, title, poster, etc. */
     movie: IMovie;
+    /**
+     * Visual presentation mode of the card:
+     * - `default`: standard layout
+     * - `compact`: smaller, minimal layout
+     * - `overlay`: text over image
+     */
     variant?: 'default' | 'compact' | 'overlay';
 }
 
 /**
- * Movie List Card Component
+ * MovieListCard Component
  *
- * A clickable card displaying a movie poster that links to the detailed movie page.
- * Supports multiple visual variants for different UI contexts (grid, list, carousel).
- *
- * Variants:
- * - 'default': Standard card with full poster and spacing
- * - 'compact': Smaller card for dense grid layouts
- * - 'overlay': Poster with text overlay effects
- *
- * Features:
- * - Responsive poster image with optimized sizing
- * - Hover effects and interactions (defined in CSS)
- * - Semantic link wrapping for accessibility
- * - Alt text fallback for missing titles
+ * Represents a single movie item inside a grid or list.
+ * Displays the movie poster and links to its details page.
+ * The appearance adapts depending on the `variant` prop.
  */
 const MovieListCard = ({ movie, variant = 'default' }: IMovieInfoProps) => {
     return (
         <div className={`movie-card movie-card--${variant}`}>
-            {/*
-              Link wrapper: Makes entire card clickable.
-              Navigates to movie details page with dynamic route.
-            */}
-            <Link href={ENDPOINTS.MOVIE_DETAILS(movie.id)} className="movie-card__link">
-                {/*
-                  Movie poster image.
-                  - size="w400": Medium resolution optimized for card display
-                  - isClickable: Adds hover cursor effects
-                  - alt fallback: Ensures accessibility even if title is missing
-                */}
+            {/**
+             * Entire card acts as a clickable link.
+             * Uses Next.js `Link` for client-side navigation to the movie details page.
+             */}
+            <Link
+                href={ENDPOINTS.MOVIE_DETAILS(movie.id)}
+                className="movie-card__link"
+                aria-label={`Open details for ${movie.title}`}
+            >
+                {/**
+                 * Poster image of the movie.
+                 * Rendered via `PosterPreview` for unified image loading, sizing, and accessibility.
+                 */}
                 <PosterPreview
                     posterPath={movie.poster_path}
                     size="w400"

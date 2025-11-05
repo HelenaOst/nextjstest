@@ -1,94 +1,82 @@
 'use client'
 
 import './Header.css';
-import {useEffect, useState} from "react";
-import {useRouter} from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import SearchBar from "@/components/SearchBar/SearchBar";
-import {ThemeToggle} from "@/components/ThemeToggle/ThemeToggle";
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import UserInfo from "@/components/UserInfo/UserInfo";
 import Link from "next/link";
 
 /**
  * Header Component
  *
- * Main navigation header that persists across all pages. Provides core
- * application functionality including branding, search, and user controls.
+ * Global navigation header that appears on every page.
+ * Provides access to main app features:
+ *  - Logo with navigation to the homepage
+ *  - Global search bar
+ *  - Theme switcher (light/dark mode)
+ *  - User info section (authentication, avatar, etc.)
  *
- * Features:
- * - Responsive logo with home navigation
- * - Integrated search functionality
- * - Theme switcher (light/dark mode)
- * - User profile/info display
- * - Scroll-aware styling (adds shadow/background on scroll)
+ * The header changes its visual style when the user scrolls down
+ * to improve visibility and maintain focus on content.
  */
 export default function Header() {
     const router = useRouter();
 
-    /**
-     * Tracks whether user has scrolled down the page.
-     * Used to apply visual changes to header (shadow, background opacity).
-     */
+    // Tracks whether the page has been scrolled from the top.
     const [isScrolled, setIsScrolled] = useState(false);
 
     /**
-     * Handles logo click event.
-     *
-     * Navigates to homepage and clears all URL query parameters
-     * (search, genre filters, pagination) for a fresh start.
-     *
-     * Prevents default anchor behavior to use Next.js router
-     * for client-side navigation without full page reload.
+     * Handles clicks on the logo.
+     * Prevents default link behavior and uses Next.js router
+     * to navigate to the homepage without refreshing the page.
      */
     const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault();
-        router.push('/'); // Navigate to clean homepage (no query params)
+        router.push('/'); // Navigate to a clean homepage (without query params)
     };
 
-    /**
-     * Effect: Tracks window scroll position.
-     *
-     * Monitors scroll events and updates state when user scrolls
-     * beyond 10px threshold. Enables scroll-aware styling effects
-     * like header shadow or background changes.
-     *
-     * Cleanup: Removes event listener on component unmount to
-     * prevent memory leaks.
-     */
     useEffect(() => {
         /**
-         * Scroll event handler.
-         * Updates isScrolled state based on vertical scroll position.
+         * Scroll handler.
+         * Updates the "isScrolled" state depending on the vertical scroll position.
+         * This triggers a CSS class change for dynamic styling.
          */
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 10);
         };
 
-        // Attach scroll listener
+        // Add scroll listener on mount
         window.addEventListener('scroll', handleScroll);
 
-        // Cleanup on unmount
+        // Remove scroll listener on unmount to avoid memory leaks
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     return (
+        /**
+         * Main header layout:
+         *  - Sticky at the top of the viewport
+         *  - Applies 'scrolled' CSS modifier when user scrolls down
+         */
         <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-            {/*
-              Logo - Brand identity and home navigation.
-              Clicking clears all filters and returns to default view.
-            */}
+
+            {/* Application logo (clickable, navigates home) */}
             <Link href="/" className="header-logo" onClick={handleLogoClick}>
                 Okten Movies
             </Link>
 
-            {/* Search bar - Movie search functionality */}
-            <SearchBar/>
+            {/* Central search bar for finding movies */}
+            <SearchBar />
 
-            {/* User controls section - Theme toggle and user profile */}
+            {/* Right-side controls: theme toggle and user info */}
             <div className="header-controls">
-                {/* Theme switcher (light/dark mode) */}
+
+                {/* Switch between light and dark UI themes */}
                 <ThemeToggle />
 
-                {/* User profile/authentication info */}
+                {/* Displays user profile info or login/signup options */}
                 <UserInfo />
             </div>
         </header>
